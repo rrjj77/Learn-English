@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="DailySpeak" />
+<meta name="theme-color" content="#1a2744" />
+<title>DailySpeak — English Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf6ef;
+    --paper: #f2ead8;
+    --amber: #c8883a;
+    --amber-light: #e8a84a;
+    --navy: #1a2744;
+    --navy-mid: #2d3f6e;
+    --sage: #6b8f71;
+    --rose: #c46a5a;
+    --text: #1e1a14;
+    --muted: #7a6e5e;
+    --border: #ddd5c0;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(200,136,58,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, rgba(26,39,68,0.06) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+  /* ── Header ── */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 36px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(250,246,239,0.85);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--amber); }
+  .header-badge {
+    background: var(--navy);
+    color: var(--cream);
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px;
+  }
+
+  /* ── Main ── */
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 48px 52px;
+    max-width: 640px; width: 100%;
+    box-shadow: 0 4px 40px rgba(26,39,68,0.08), 0 1px 4px rgba(26,39,68,0.04);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Welcome ── */
+  .welcome-icon {
+    width: 72px; height: 72px; background: var(--navy);
+    border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin-bottom: 28px;
+  }
+  .overline {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--amber);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; line-height: 1.15; font-weight: 700;
+    color: var(--navy); margin-bottom: 16px;
+  }
+  h1 em { font-style: italic; color: var(--amber); }
+  .desc { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-bottom: 36px;
+  }
+  .feat {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .feat-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .feat-text { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+  .feat-text strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 2px; }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    display: block; width: 100%;
+    background: var(--navy); color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    padding: 16px 28px; border-radius: 12px;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,39,68,0.2); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    padding: 10px 16px; border-radius: 10px;
+    border: 1px solid var(--border); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--cream); color: var(--text); }
+
+  /* ── Quiz ── */
+  .quiz-progress {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 32px;
+  }
+  .progress-track {
+    flex: 1; height: 6px; background: var(--paper);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--amber), var(--amber-light));
+    border-radius: 3px; transition: width 0.4s ease;
+  }
+  .progress-label { font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-weight: 500; }
+
+  .level-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--paper); border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px; margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; line-height: 1.3;
+    color: var(--navy); margin-bottom: 28px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .option-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--cream); border: 2px solid var(--border);
+    border-radius: 12px; padding: 14px 18px;
+    text-align: left; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--text);
+    transition: all 0.2s;
+  }
+  .option-btn:hover { border-color: var(--amber); background: #fef9f0; }
+  .option-btn.selected { border-color: var(--navy); background: #f0f3fb; color: var(--navy); }
+  .option-btn.correct { border-color: var(--sage); background: #f0f7f1; color: #3d6641; }
+  .option-btn.incorrect { border-color: var(--rose); background: #fdf0ee; color: #8b3a30; }
+  .option-letter {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--white); border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    color: var(--muted);
+  }
+  .option-btn.selected .option-letter { background: var(--navy); color: white; border-color: var(--navy); }
+  .option-btn.correct .option-letter { background: var(--sage); color: white; border-color: var(--sage); }
+  .option-btn.incorrect .option-letter { background: var(--rose); color: white; border-color: var(--rose); }
+
+  .feedback-box {
+    border-radius: 12px; padding: 14px 18px;
+    margin-bottom: 20px; font-size: 0.9rem; line-height: 1.5;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .feedback-box.correct { background: #edf7ee; border: 1px solid #b2d9b5; color: #2d5e31; }
+  .feedback-box.incorrect { background: #fdf0ee; border: 1px solid #e8b5ad; color: #7a2e25; }
+
+  /* ── Loading ── */
+  .loading-state {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 20px; padding: 60px 0;
+    text-align: center;
+  }
+  .spinner {
+    width: 44px; height: 44px;
+    border: 3px solid var(--paper);
+    border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ── Results ── */
+  .result-header {
+    text-align: center; margin-bottom: 36px;
+  }
+  .level-badge {
+    display: inline-block;
+    background: var(--navy); color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    width: 90px; height: 90px;
+    border-radius: 22px;
+    line-height: 90px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(26,39,68,0.2);
+  }
+  .result-header h2 { font-size: 1.8rem; margin-bottom: 8px; }
+  .result-header p { color: var(--muted); font-size: 0.95rem; }
+
+  .score-row {
+    display: flex; gap: 12px; margin-bottom: 28px;
+  }
+  .score-item {
+    flex: 1; background: var(--cream); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; text-align: center;
+  }
+  .score-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--navy);
+    display: block; line-height: 1;
+  }
+  .score-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+  /* ── Lesson ── */
+  .lesson-header { margin-bottom: 28px; }
+  .day-label {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--amber); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .lesson-header h2 { font-size: 1.6rem; margin-bottom: 6px; }
+  .lesson-header p { color: var(--muted); font-size: 0.9rem; }
+
+  .vocab-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+  .vocab-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .vocab-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--amber);
+    border-radius: 0; opacity: 0; transition: opacity 0.2s;
+  }
+  .vocab-card:hover::before, .vocab-card.expanded::before { opacity: 1; }
+  .vocab-card:hover { border-color: var(--amber); background: #fef9f0; }
+  .vocab-card.expanded { border-color: var(--amber); background: #fef9f0; }
+
+  .vocab-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .vocab-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--navy);
+  }
+  .vocab-pos {
+    font-size: 0.72rem; color: var(--amber); font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    background: #fff3e0; border-radius: 20px; padding: 2px 8px;
+    flex-shrink: 0;
+  }
+  .vocab-meaning { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+  .vocab-details {
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px dashed var(--border);
+    display: none;
+  }
+  .vocab-card.expanded .vocab-details { display: block; }
+  .example-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--sage); margin-bottom: 4px;
+  }
+  .example-text {
+    font-size: 0.88rem; color: var(--text); line-height: 1.6;
+    font-style: italic;
+  }
+  .tip-text { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+  .bottom-actions { display: flex; gap: 10px; }
+
+  .nav-tabs {
+    display: flex; gap: 4px; margin-bottom: 20px;
+    background: var(--paper); padding: 4px;
+    border-radius: 12px;
+  }
+  .nav-tab {
+    flex: 1; padding: 9px 12px; border: none; border-radius: 9px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; background: transparent; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .nav-tab.active { background: var(--white); color: var(--navy); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  .error-box {
+    background: #fdf0ee; border: 1px solid #e8b5ad; border-radius: 12px;
+    padding: 14px 18px; color: #7a2e25; font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  /* ── Streak bar ── */
+  .streak-bar {
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    border-radius: 14px; padding: 16px 20px;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .streak-icon { font-size: 1.5rem; }
+  .streak-info { flex: 1; }
+  .streak-info strong { display: block; font-size: 0.95rem; }
+  .streak-info span { font-size: 0.8rem; opacity: 0.7; }
+  .streak-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--amber-light);
+  }
+
+  /* ── Session Quiz Result ── */
+  .session-result-header {
+    text-align: center; margin-bottom: 28px;
+  }
+  .session-trophy {
+    font-size: 3.5rem; display: block; margin-bottom: 12px;
+    animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  .session-result-header h2 { font-size: 1.7rem; margin-bottom: 6px; }
+  .session-result-header p  { color: var(--muted); font-size: 0.95rem; }
+
+  .review-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+  .review-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; font-size: 0.88rem;
+  }
+  .review-item.ok  { border-color: #b2d9b5; background: #f3fbf4; }
+  .review-item.bad { border-color: #e8b5ad; background: #fdf5f4; }
+  .review-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .review-word { font-weight: 700; color: var(--navy); }
+  .review-answer { color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .review-answer em { color: var(--sage); font-style: normal; font-weight: 600; }
+
+  .quiz-type-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--amber), var(--amber-light));
+    color: var(--white); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 20px;
+  }
+
+  /* ── History ── */
+  .history-card {
+    background: var(--white); border-radius: 20px;
+    max-width: 660px; width: 100%;
+    box-shadow: 0 4px 40px rgba(26,39,68,0.08), 0 1px 4px rgba(26,39,68,0.04);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+    overflow: hidden;
+  }
+  .history-header {
+    background: linear-gradient(135deg, #1a2744 0%, #2d3f6e 100%);
+    padding: 28px 32px; display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+  .history-header::before {
+    content: '📋'; font-size: 6rem; position: absolute;
+    right: -10px; top: -20px; opacity: 0.07; pointer-events: none;
+  }
+  .history-header-title { font-family: 'Playfair Display',serif; font-size: 1.5rem; font-weight: 700; color: #fff; }
+  .history-header-sub { font-size: 0.82rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .history-body { padding: 24px 32px; }
+  .history-filters {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .history-filter-btn {
+    padding: 5px 14px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: var(--cream); font-family: 'DM Sans',sans-serif;
+    font-size: 0.78rem; font-weight: 600; color: var(--muted);
+    cursor: pointer; transition: all 0.18s;
+  }
+  .history-filter-btn:hover { border-color: var(--amber); color: var(--amber); }
+  .history-filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .history-list { display: flex; flex-direction: column; gap: 10px; }
+  .history-entry-btn {
+    width: 100%; display: flex; align-items: center; gap: 14px;
+    background: var(--cream); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 14px 18px; cursor: pointer;
+    font-family: 'DM Sans',sans-serif; text-align: left;
+    transition: all 0.2s;
+  }
+  .history-entry-btn:hover { border-color: var(--amber); background: #fef9f0; transform: translateX(3px); }
+  .history-entry-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .history-entry-info { flex: 1; min-width: 0; }
+  .history-entry-topic { font-weight: 700; color: var(--navy); font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .history-entry-meta { font-size: 0.76rem; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .history-entry-score {
+    font-size: 0.78rem; font-weight: 700; padding: 3px 9px;
+    border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+  .score-good { background: #edf7ee; color: #2d5e31; }
+  .score-ok   { background: #fff8e1; color: #7a5800; }
+  .score-low  { background: #fdf0ee; color: #7a2e25; }
+  .score-none { background: var(--paper); color: var(--muted); }
+  .history-empty {
+    text-align: center; padding: 48px 20px;
+    color: var(--muted); font-size: 0.95rem; line-height: 1.7;
+  }
+  .history-empty-icon { font-size: 3rem; display: block; margin-bottom: 12px; }
+
+  /* Detail */
+  .detail-banner {
+    background: linear-gradient(135deg, #1a2744 0%, #3d5494 100%);
+    padding: 24px 32px; position: relative; overflow: hidden;
+  }
+  .detail-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,136,58,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .detail-words-strip {
+    display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px;
+  }
+  .detail-word-pill {
+    background: rgba(255,255,255,0.13); color: rgba(255,255,255,0.9);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.15);
+  }
+  .detail-body { padding: 24px 32px; }
+  .detail-section-title {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--amber); margin-bottom: 12px;
+  }
+  .detail-vocab-row {
+    display: flex; gap: 10px; padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .detail-vocab-row:last-child { border-bottom: none; }
+  .detail-word { font-family: 'Playfair Display',serif; font-weight: 700; color: var(--navy); font-size: 1rem; min-width: 120px; }
+  .detail-meaning { font-size: 0.88rem; color: var(--muted); flex: 1; line-height: 1.5; }
+  .detail-example { font-size: 0.82rem; color: var(--text); font-style: italic; margin-top: 3px; }
+  .detail-phrase-row {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 8px;
+  }
+  .detail-phrase { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 4px; }
+  .detail-phrase-use { font-size: 0.82rem; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .history-body, .detail-body, .detail-banner { padding: 20px 20px; }
+    .history-header { padding: 22px 20px; }
+  }
+  .theme-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin-bottom: 28px;
+  }
+  .theme-btn {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 7px; padding: 16px 10px;
+    background: var(--cream); border: 2px solid var(--border);
+    border-radius: 14px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.18s;
+  }
+  .theme-btn:hover { border-color: var(--amber); background: #fef9f0; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(200,136,58,0.15); }
+  .theme-btn.active { border-color: var(--navy); background: #f0f3fb; }
+  .theme-btn.active .theme-icon-wrap { background: var(--navy); }
+  .theme-icon-wrap {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; transition: background 0.18s;
+  }
+  .theme-btn:hover .theme-icon-wrap { background: var(--amber); }
+  .theme-label { font-size: 0.78rem; font-weight: 600; color: var(--text); text-align: center; line-height: 1.3; }
+  .theme-surprise-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 14px; border-radius: 12px;
+    background: var(--navy); color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600;
+    border: none; cursor: pointer; margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  .theme-surprise-btn:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,39,68,0.2); }
+
+  /* refresh spinner inline */
+  /* ── Speak button ── */
+  .btn-speak {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--paper); border: 1.5px solid var(--border);
+    cursor: pointer; font-size: 0.88rem; flex-shrink: 0;
+    transition: all 0.18s; color: var(--muted);
+  }
+  .btn-speak:hover { background: var(--navy); border-color: var(--navy); color: #fff; transform: scale(1.1); }
+  .btn-speak.speaking {
+    background: var(--amber); border-color: var(--amber); color: #fff;
+    animation: speakPulse 0.6s ease infinite alternate;
+  }
+  @keyframes speakPulse {
+    from { box-shadow: 0 0 0 0 rgba(200,136,58,0.5); }
+    to   { box-shadow: 0 0 0 7px rgba(200,136,58,0); }
+  }
+
+  .refresh-spin {
+    display: inline-block; width: 14px; height: 14px;
+    border: 2px solid rgba(200,136,58,0.3);
+    border-top-color: var(--amber); border-radius: 50%;
+    animation: spin 0.7s linear infinite; vertical-align: middle;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; } 50% { opacity: 0.45; }
+  }
+
+  .theme-btn-hot { border-color: #fed7aa !important; background: #fff7ed !important; }
+  .theme-btn-hot .theme-icon-wrap { background: linear-gradient(135deg, #ef4444, #f97316) !important; }
+  .theme-btn-hot:hover { border-color: #ef4444 !important; box-shadow: 0 4px 14px rgba(239,68,68,0.18) !important; }
+
+  /* ── Level Up ── */
+  .levelup-card {
+    background: var(--white); border-radius: 24px;
+    max-width: 640px; width: 100%;
+    box-shadow: 0 6px 48px rgba(26,39,68,0.10), 0 1px 4px rgba(26,39,68,0.04);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both; overflow: hidden;
+  }
+  .levelup-banner {
+    background: linear-gradient(135deg, #1a2744 0%, #2d3f6e 60%, #3d5494 100%);
+    padding: 32px 36px; position: relative; overflow: hidden;
+  }
+  .levelup-banner::before {
+    content: '🚀'; font-size: 7rem; position: absolute;
+    right: -10px; top: -20px; opacity: 0.08; pointer-events: none;
+  }
+  .levelup-body { padding: 32px 36px; }
+  .level-path {
+    display: flex; align-items: center; gap: 0;
+    margin-bottom: 32px; position: relative;
+  }
+  .level-path::before {
+    content: ''; position: absolute; top: 26px; left: 26px; right: 26px;
+    height: 3px; background: var(--border); z-index: 0;
+  }
+  .level-node {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1; position: relative; z-index: 1; cursor: pointer;
+  }
+  .level-node-circle {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700;
+    border: 3px solid var(--border); background: var(--white);
+    transition: all 0.22s; margin-bottom: 8px;
+    color: var(--muted);
+  }
+  .level-node.current .level-node-circle {
+    background: var(--navy); border-color: var(--navy); color: #fff;
+    box-shadow: 0 0 0 5px rgba(26,39,68,0.15);
+    transform: scale(1.12);
+  }
+  .level-node.unlocked .level-node-circle {
+    background: var(--cream); border-color: var(--border); color: var(--navy);
+  }
+  .level-node.locked .level-node-circle {
+    background: var(--paper); border-color: var(--border); color: var(--muted);
+    opacity: 0.5; cursor: not-allowed;
+  }
+  .level-node:not(.locked):hover .level-node-circle {
+    border-color: var(--amber); background: #fff8ee; color: var(--amber);
+    transform: scale(1.1);
+  }
+  .level-node.current:hover .level-node-circle {
+    transform: scale(1.15);
+    background: var(--navy);
+  }
+  .level-node-label {
+    font-size: 0.7rem; font-weight: 600; color: var(--muted);
+    text-align: center; line-height: 1.3;
+  }
+  .level-node.current .level-node-label { color: var(--navy); font-weight: 700; }
+  .level-connector {
+    flex: 1; height: 3px; background: var(--border);
+    position: relative; top: -30px; z-index: 0; max-width: 40px;
+  }
+  .level-connector.done { background: var(--navy); }
+
+  .levelup-info-box {
+    border-radius: 16px; padding: 20px 22px; margin-bottom: 24px;
+    border: 2px solid var(--border); background: var(--cream);
+    transition: all 0.2s;
+  }
+  .levelup-info-box.target {
+    border-color: var(--amber); background: #fff8ee;
+  }
+  .levelup-info-title {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem;
+    font-weight: 700; color: var(--navy); margin-bottom: 4px;
+  }
+  .levelup-info-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 500px) {
+    .levelup-body, .levelup-banner { padding: 24px 20px; }
+    .level-node-circle { width: 42px; height: 42px; font-size: 0.85rem; }
+  }
+  .profiles-wrap {
+    background: var(--white); border-radius: 24px;
+    max-width: 700px; width: 100%;
+    box-shadow: 0 6px 48px rgba(26,39,68,0.10), 0 1px 4px rgba(26,39,68,0.04);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both; overflow: hidden;
+    display: grid; grid-template-columns: 230px 1fr;
+  }
+  .profiles-side {
+    background: linear-gradient(160deg, #1a2744 0%, #2d3f6e 60%, #3d5494 100%);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; position: relative; overflow: hidden; min-height: 520px;
+  }
+  .profiles-content { padding: 38px 32px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; max-height: 90vh; }
+
+  .profile-card-btn {
+    width: 100%; display: flex; align-items: center; gap: 14px;
+    background: var(--cream); border: 2px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; text-align: left;
+    transition: all 0.2s; margin-bottom: 10px; position: relative;
+  }
+  .profile-select-btn:hover { border-color: var(--amber); background: #fef9f0; transform: translateX(4px); box-shadow: 0 4px 16px rgba(200,136,58,0.12); }
+  .profile-avatar-circle {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+  }
+  .profile-info { flex: 1; min-width: 0; }
+  .profile-name-txt { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+  .profile-meta { font-size: 0.74rem; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .profile-delete-btn {
+    position: absolute; top: 8px; right: 8px;
+    background: transparent; border: none; font-size: 0.82rem;
+    color: transparent; cursor: pointer; transition: all 0.15s;
+    padding: 4px 6px; border-radius: 6px;
+  }
+  .profile-card-btn:hover .profile-delete-btn { color: var(--muted); }
+  .profile-delete-btn:hover { background: #fdf0ee !important; color: var(--rose) !important; }
+
+  .add-profile-btn {
+    width: 100%; display: flex; align-items: center; gap: 12px;
+    background: transparent; border: 2px dashed var(--border);
+    border-radius: 16px; padding: 14px 16px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; color: var(--muted);
+    font-size: 0.9rem; font-weight: 600; transition: all 0.2s;
+  }
+  .add-profile-btn:hover { border-color: var(--amber); color: var(--amber); background: #fef9f0; }
+
+  .avatar-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 18px; }
+  .avatar-opt {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--cream); border: 2px solid var(--border);
+    font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .avatar-opt:hover { border-color: var(--amber); transform: scale(1.1); }
+  .avatar-opt.selected { border-color: var(--navy); background: #f0f3fb; transform: scale(1.12); box-shadow: 0 2px 8px rgba(26,39,68,0.15); }
+
+  .profile-input {
+    width: 100%; padding: 12px 16px;
+    border: 2px solid var(--border); border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: var(--text); background: var(--cream);
+    margin-bottom: 14px; outline: none; transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+  .profile-input:focus { border-color: var(--navy); background: white; }
+  .profile-input::placeholder { color: var(--muted); }
+
+  @media (max-width: 660px) {
+    .profiles-wrap { grid-template-columns: 1fr; }
+    .profiles-side { min-height: 180px; }
+    .profiles-content { padding: 24px 20px; }
+  }
+
+  .illus-card {
+    background: var(--white);
+    border-radius: 24px;
+    max-width: 780px; width: 100%;
+    box-shadow: 0 6px 48px rgba(26,39,68,0.10), 0 1px 4px rgba(26,39,68,0.04);
+    border: 1px solid var(--border);
+    animation: fadeUp 0.55s ease both;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+  }
+  .illus-panel {
+    background: linear-gradient(160deg, #1a2744 0%, #2d3f6e 60%, #3d5494 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    padding: 0; position: relative; overflow: hidden; min-height: 540px;
+  }
+  .illus-panel-deco {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .illus-panel svg.char { width: 100%; display: block; }
+  .illus-content {
+    padding: 48px 44px; display: flex; flex-direction: column; justify-content: center;
+  }
+
+  /* Inline illustration for non-split screens */
+  .screen-illus {
+    display: flex; justify-content: center; margin-bottom: 20px;
+  }
+  .screen-illus svg { filter: drop-shadow(0 8px 24px rgba(26,39,68,0.13)); }
+
+  /* ── Header illustration accent ── */
+  .illus-accent {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.08); border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 20px;
+  }
+  .illus-accent-text { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.4; }
+  .illus-accent-text strong { color: #fff; display: block; font-size: 0.9rem; }
+
+  /* floating dots decoration */
+  .dot-deco { position: absolute; border-radius: 50%; opacity: 0.18; }
+
+  /* ── MOBILE OVERRIDES ── */
+  /* All split panels collapse to single column */
+  .illus-card { grid-template-columns: 1fr !important; border-radius: 0 !important; max-width: 100% !important; box-shadow: none !important; border: none !important; min-height: calc(100vh - 56px - 68px); }
+  .illus-panel { min-height: 200px !important; justify-content: flex-end !important; border-radius: 0 !important; }
+  .illus-panel svg.char { max-height: 200px; }
+  .illus-content { padding: 20px 20px 24px !important; }
+
+  .profiles-wrap { grid-template-columns: 1fr !important; border-radius: 0 !important; max-width: 100% !important; box-shadow: none !important; border: none !important; }
+  .profiles-side { min-height: 180px !important; border-radius: 0 !important; }
+  .profiles-content { padding: 20px 20px 24px !important; max-height: none !important; }
+
+  .history-card, .levelup-card {
+    border-radius: 0 !important; max-width: 100% !important;
+    box-shadow: none !important; border: none !important;
+    min-height: calc(100vh - 56px - 68px);
+  }
+  .history-header { border-radius: 0 !important; }
+  .history-body, .detail-body { padding: 16px 16px !important; }
+  .history-header, .detail-banner, .levelup-banner { padding: 20px 16px !important; }
+  .levelup-body { padding: 20px 16px !important; }
+
+  .card {
+    border-radius: 0 !important; max-width: 100% !important;
+    box-shadow: none !important; border: none !important;
+    padding: 20px 16px !important;
+    min-height: calc(100vh - 56px - 68px);
+  }
+
+  h1 { font-size: 1.7rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  .features { grid-template-columns: 1fr 1fr !important; gap: 8px !important; margin-bottom: 24px !important; }
+  .score-row { gap: 8px !important; }
+  .score-item { padding: 12px 8px !important; }
+  .score-num { font-size: 1.5rem !important; }
+
+  .theme-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+  .theme-btn { padding: 10px 6px !important; }
+  .theme-icon-wrap { width: 36px !important; height: 36px !important; font-size: 1.1rem !important; }
+  .theme-label { font-size: 0.68rem !important; }
+
+  .avatar-grid { grid-template-columns: repeat(8,1fr) !important; }
+  .avatar-opt { width: 34px !important; height: 34px !important; }
+
+  .option-btn { padding: 14px 14px !important; font-size: 0.9rem !important; }
+  .btn-primary { padding: 15px 20px !important; font-size: 0.95rem !important; }
+
+  .vocab-card { padding: 14px 14px !important; }
+  .vocab-word { font-size: 1rem !important; }
+
+  .level-node-circle { width: 42px !important; height: 42px !important; font-size: 0.8rem !important; }
+
+  /* ── Mobile header ── */
+  header {
+    padding: 0 16px !important;
+    height: 56px !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .mobile-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--navy);
+  }
+  .mobile-header-title span { color: var(--amber); }
+
+  /* ── Bottom tab bar ── */
+  .tab-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: 68px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: stretch;
+    z-index: 200;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .tab-btn {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 3px; background: none; border: none;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.6rem; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--muted);
+    transition: color 0.18s; padding: 8px 4px; position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab-btn .tab-icon { font-size: 1.35rem; line-height: 1; transition: transform 0.18s; }
+  .tab-btn.active { color: var(--navy); }
+  .tab-btn.active .tab-icon { transform: scale(1.12); }
+  .tab-btn.active::after {
+    content: ''; position: absolute; top: 0; left: 20%; right: 20%;
+    height: 2.5px; background: var(--navy); border-radius: 0 0 3px 3px;
+  }
+  .tab-btn:active .tab-icon { transform: scale(0.92); }
+
+  /* ── Mobile main scroll area ── */
+  main {
+    padding: 0 !important;
+    align-items: flex-start !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 68px !important;
+  }
+  #root { width: 100%; }
+
+  /* Mobile profile cards - full width, larger touch targets */
+  .profile-card-btn { padding: 16px !important; margin-bottom: 10px; min-height: 72px; }
+  .add-profile-btn { padding: 16px !important; min-height: 60px; }
+  .profile-avatar-circle { width: 44px !important; height: 44px !important; font-size: 1.4rem !important; }
+  .profile-name-txt { font-size: 1rem !important; }
+
+  /* Bottom action bar on cards */
+  .bottom-actions { position: sticky; bottom: 0; background: var(--white); padding: 12px 0 4px; margin-top: 8px; z-index: 10; }
+
+  /* History entries - bigger touch targets */
+  .history-entry-btn { min-height: 64px; padding: 14px 14px !important; }
+
+  /* Speak buttons bigger on mobile */
+  .btn-speak { width: 36px !important; height: 36px !important; font-size: 1rem !important; }
+
+  /* vocab-refresh-row adjust */
+  .vocab-refresh-row { flex-wrap: wrap; gap: 8px; }
+
+  /* pull-to-refresh feel: smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* tap highlight off everywhere */
+  * { -webkit-tap-highlight-color: transparent; }
+
+  /* score row horizontal on mobile */
+  .score-row { flex-direction: row !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Mobile Header -->
+  <header style="display:flex;align-items:center;justify-content:space-between;background:rgba(250,246,239,0.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);position:sticky;top:0;z-index:100;">
+    <div class="mobile-header-title">Daily<span>Speak</span></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="header-badge" id="headerBadge" style="font-size:0.65rem;padding:4px 10px">English</div>
+      <button id="profileSwitchBtn" style="background:var(--navy);border:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;padding:6px 10px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:5px;">
+        <span id="headerProfileAvatar" style="font-size:0.95rem">👤</span>
+        <span id="headerProfileName" style="max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Profile</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="root"></div>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn active" id="tab-home" onclick="tabNav('home')">
+      <span class="tab-icon">🏠</span>Home
+    </button>
+    <button class="tab-btn" id="tab-lesson" onclick="tabNav('lesson')">
+      <span class="tab-icon">📚</span>Lesson
+    </button>
+    <button class="tab-btn" id="tab-theme" onclick="tabNav('theme')">
+      <span class="tab-icon">🎨</span>Theme
+    </button>
+    <button class="tab-btn" id="tab-history" onclick="tabNav('history')">
+      <span class="tab-icon">📋</span>History
+    </button>
+    <button class="tab-btn" id="tab-level" onclick="tabNav('level')">
+      <span class="tab-icon">⬆️</span>Level
+    </button>
+  </nav>
+</div>
+
+<script>
+// ── Profile helpers ───────────────────────────────────────────────────
+function loadProfiles() {
+  return JSON.parse(localStorage.getItem('ds_profiles') || '[]');
+}
+function saveProfiles(profiles) {
+  localStorage.setItem('ds_profiles', JSON.stringify(profiles));
+}
+function getActiveProfile() {
+  const profiles = loadProfiles();
+  const id = localStorage.getItem('ds_activeProfile');
+  return profiles.find(p => p.id === id) || null;
+}
+function saveActiveProfile(patch) {
+  const profiles = loadProfiles();
+  const id = localStorage.getItem('ds_activeProfile');
+  const idx = profiles.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  profiles[idx] = { ...profiles[idx], ...patch };
+  saveProfiles(profiles);
+}
+function profileKey(suffix) {
+  // legacy single-user keys (keep backward compat)
+  const id = localStorage.getItem('ds_activeProfile');
+  return id ? `ds_${id}_${suffix}` : `ds_${suffix}`;
+}
+
+// ── State ──────────────────────────────────────────────────────────────
+const AVATARS = ['🌸','🌺','🌻','⭐','🦋','🐝','🌙','✨','🎀','🦄','🍀','🎨','🎵','🌈','🦊','🐱'];
+
+function buildInitialState() {
+  const profile = getActiveProfile();
+  return {
+    screen: profile ? 'welcome' : 'profiles',
+    // Profile
+    profiles: loadProfiles(),
+    activeProfileId: localStorage.getItem('ds_activeProfile') || null,
+    profileCreating: false,
+    profileNewName: '',
+    profileNewAvatar: '🌸',
+    profileError: '',
+    // Learning
+    questions: [],
+    currentQ: 0,
+    answers: [],
+    selected: null,
+    revealed: false,
+    level: profile?.level || null,
+    score: 0,
+    lesson: null,
+    lessonTab: 'vocab',
+    expandedVocab: null,
+    error: null,
+    streak: profile?.streak || 0,
+    lastLesson: profile?.lastLesson || null,
+    // Session quiz
+    sessionQuestions: [],
+    sessionCurrentQ: 0,
+    sessionAnswers: [],
+    sessionSelected: null,
+    sessionRevealed: false,
+    sessionScore: 0,
+    selectedTheme: null,
+    // History
+    history: profile?.history || [],
+    historyEntry: null,
+    historyFilter: 'all',
+    levelUpTarget: null,
+  };
+}
+
+const state = buildInitialState();
+
+function setState(patch) {
+  Object.assign(state, patch);
+  render();
+}
+
+// ── API Call ───────────────────────────────────────────────────────────
+async function callClaude(prompt, systemPrompt) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  const data = await resp.json();
+  return data.content.map(b => b.text || '').join('');
+}
+
+// ── Generate placement quiz ────────────────────────────────────────────
+async function generateQuiz() {
+  setState({ screen: 'loading', error: null });
+  try {
+    const raw = await callClaude(
+      'Generate a 10-question English vocabulary and phrases placement quiz.',
+      `You are an English teacher creating a placement quiz focused EXCLUSIVELY on vocabulary and conversational phrases. Return ONLY a JSON array of 10 question objects, no markdown, no extra text.
+Each object must have:
+  - "level": one of "A1","A2","B1","B2","C1" (exactly 2 questions per level, ordered A1→C1)
+  - "type": one of "definition" | "fill_blank" | "phrase_meaning" | "synonym" | "context"
+  - "question": the question text. For fill_blank use ___ as the blank. For phrase_meaning, quote the full phrase.
+  - "options": array of exactly 4 strings (single words or short phrases as answer choices — NOT full sentences)
+  - "answer": index 0–3 of the correct option
+  - "explanation": one sentence explaining the answer and how the word/phrase is used in real conversation
+Question type guide by level:
+  A1: "definition" — basic everyday words (e.g. greet, hungry, tired) — "What does ___ mean?"
+  A2: "fill_blank" — simple daily phrases (e.g. "Can you ___  me?" / "I'd like to ___")
+  B1: "phrase_meaning" — common expressions (e.g. "under the weather", "give it a shot")
+  B2: "synonym" — nuanced vocabulary (e.g. find the word closest in meaning to "exhausted")
+  C1: "context" — advanced phrases/idioms used in natural conversation
+ALL questions must test vocabulary or phrases actually used in everyday spoken English. No grammar rules, no spelling, no reading comprehension.`
+    );
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const questions = JSON.parse(clean);
+    setState({ screen: 'quiz', questions, currentQ: 0, answers: [], score: 0, selected: null, revealed: false });
+  } catch (e) {
+    setState({ screen: 'welcome', error: 'Could not load quiz. Please try again.' });
+  }
+}
+
+// ── Generate lesson ────────────────────────────────────────────────────
+async function generateLesson(level, theme) {
+  setState({ screen: 'loading', error: null });
+  const isSlang = theme === 'slang';
+  const themeHint = theme && !isSlang ? `The lesson theme must be: "${theme}". ` : '';
+  const slangInstructions = isSlang ? `
+This lesson is about TRENDING SLANGS AND NEW PHRASES currently popular in 2024-2025.
+The topic should be a catchy title like "Gen Z Internet Slang", "Viral TikTok Phrases", "Modern Dating Slang", or "Social Media Speak".
+Vocab words must be real trending slang terms (e.g. "slay", "no cap", "rizz", "lowkey", "it's giving", "understood the assignment", "main character energy", "rent free", "bussin", "hits different").
+For each slang term include: what it means in plain English, a natural example in a sentence, and a tip on when/how to use it without sounding forced.
+Phrases must be popular multi-word expressions or idioms trending right now in everyday speech.` : '';
+  try {
+    const raw = await callClaude(
+      `Generate a daily English lesson for level ${level}. ${themeHint}${isSlang ? 'Focus on trending slangs and new phrases.' : ''}`,
+      `You are an English teacher. Return ONLY a JSON object, no markdown.
+The object must have:
+  - "topic": a specific conversational topic title. ${themeHint ? `It must relate to the theme: "${theme}".` : ''}${slangInstructions}
+  - "vocab": array of 5 vocabulary items, each: { "word": string, "pos": part of speech (noun/verb/adj/phrase/slang), "meaning": string, "example": sentence using it naturally, "tip": usage tip }
+  - "phrases": array of 4 useful phrases, each: { "phrase": string, "use": when/how to use it, "example": dialogue example }
+Focus on practical everyday English for level ${level}. Keep explanations simple and friendly.`
+    );
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const lesson = JSON.parse(clean);
+
+    // Update streak
+    const today = new Date().toDateString();
+    let streak = state.streak;
+    if (state.lastLesson !== today) {
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      streak = (state.lastLesson === yesterday) ? streak + 1 : 1;
+    }
+
+    setState({ screen: 'lesson', lesson, lessonTab: 'vocab', expandedVocab: null, streak, lastLesson: today, selectedTheme: theme || state.selectedTheme });
+    document.getElementById('headerBadge').textContent = `Level ${level}`;
+
+    // ── Save to history & profile ──
+    const entry = {
+      id: Date.now(),
+      date: new Date().toISOString(),
+      topic: lesson.topic,
+      level,
+      theme: theme || state.selectedTheme || 'general',
+      vocab: lesson.vocab,
+      phrases: lesson.phrases,
+      quizScore: null,
+    };
+    const history = [entry, ...state.history].slice(0, 100);
+    state.history = history;
+    saveActiveProfile({ history, streak, lastLesson: today, level });
+  } catch (e) {
+    setState({ screen: 'result', error: 'Could not load lesson. Please try again.' });
+  }
+}
+
+// ── Refresh only the vocab for the current lesson topic ────────────────
+async function refreshVocab() {
+  const { lesson, level } = state;
+  setState({ lesson: { ...lesson, vocab: null }, lessonTab: 'vocab', expandedVocab: null });
+  try {
+    const raw = await callClaude(
+      `Generate 5 NEW vocabulary words for an English lesson on the topic: "${lesson.topic}". Level: ${level}. Do NOT repeat any of these words: ${(lesson.vocab||[]).map(v=>v.word).join(', ')}.`,
+      `You are an English teacher. Return ONLY a JSON array of exactly 5 vocabulary items, no markdown, no extra text.
+Each item: { "word": string, "pos": part of speech, "meaning": string, "example": sentence using it naturally, "tip": usage tip }
+Focus on practical everyday words related to the topic. Keep it suitable for level ${level}.`
+    );
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const newVocab = JSON.parse(clean);
+    setState({ lesson: { ...state.lesson, vocab: newVocab }, expandedVocab: null });
+  } catch(e) {
+    setState({ lesson: { ...state.lesson, vocab: lesson.vocab }, error: 'Could not refresh vocabulary. Please try again.' });
+  }
+}
+
+// ── Generate session quiz from lesson content ──────────────────────────
+async function generateSessionQuiz() {
+  setState({ screen: 'loading', error: null });
+  const { lesson, level } = state;
+  const vocabList = lesson.vocab.map(v => `"${v.word}" (${v.meaning})`).join(', ');
+  const phraseList = lesson.phrases.map(p => `"${p.phrase}" (${p.use})`).join(', ');
+  try {
+    const raw = await callClaude(
+      `Create a 6-question quiz based on this lesson. Vocabulary: ${vocabList}. Phrases: ${phraseList}. Level: ${level}.`,
+      `You are an English teacher creating a short quiz to test what was just learned in a lesson.
+Return ONLY a JSON array of exactly 6 question objects, no markdown, no extra text.
+Each object must have:
+  - "type": one of "meaning" (what does this word/phrase mean?), "fill" (fill in the blank), "usage" (which sentence uses this correctly?)
+  - "question": the question text — for fill-in-the-blank use ___ as the blank
+  - "options": array of exactly 4 strings
+  - "answer": index 0–3 of the correct option
+  - "explanation": one sentence explaining the answer, mentioning the word/phrase tested
+Use a MIX of all 3 types. Base questions directly on the vocabulary and phrases provided. Keep it practical and conversational.`
+    );
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const questions = JSON.parse(clean);
+    setState({
+      screen: 'sessionQuiz',
+      sessionQuestions: questions,
+      sessionCurrentQ: 0,
+      sessionAnswers: [],
+      sessionSelected: null,
+      sessionRevealed: false,
+      sessionScore: 0,
+    });
+  } catch(e) {
+    setState({ screen: 'lesson', error: 'Could not load session quiz. Please try again.' });
+  }
+}
+function selectOption(idx) {
+  if (state.revealed) return;
+  setState({ selected: idx, revealed: true });
+}
+
+function nextQuestion() {
+  const q = state.questions[state.currentQ];
+  const correct = state.selected === q.answer;
+  const newAnswers = [...state.answers, { selected: state.selected, correct }];
+  const newScore = state.score + (correct ? 1 : 0);
+
+  if (state.currentQ + 1 >= state.questions.length) {
+    // Compute level
+    const pct = newScore / state.questions.length;
+    let level;
+    if (pct >= 0.9) level = 'C1';
+    else if (pct >= 0.7) level = 'B2';
+    else if (pct >= 0.5) level = 'B1';
+    else if (pct >= 0.3) level = 'A2';
+    else level = 'A1';
+    setState({ screen: 'result', answers: newAnswers, score: newScore, level });
+    saveActiveProfile({ level });
+  } else {
+    setState({ currentQ: state.currentQ + 1, answers: newAnswers, score: newScore, selected: null, revealed: false });
+  }
+}
+
+function selectSessionOption(idx) {
+  if (state.sessionRevealed) return;
+  setState({ sessionSelected: idx, sessionRevealed: true });
+}
+
+function nextSessionQuestion() {
+  const q = state.sessionQuestions[state.sessionCurrentQ];
+  const correct = state.sessionSelected === q.answer;
+  const newAnswers = [...state.sessionAnswers, {
+    question: q.question, selected: state.sessionSelected,
+    correct, correctAnswer: q.options[q.answer], explanation: q.explanation
+  }];
+  const newScore = state.sessionScore + (correct ? 1 : 0);
+
+  if (state.sessionCurrentQ + 1 >= state.sessionQuestions.length) {
+    // Save quiz score to latest history entry
+    if (state.history.length > 0) {
+      const updated = [...state.history];
+      updated[0] = { ...updated[0], quizScore: { correct: newScore, total: state.sessionQuestions.length } };
+      state.history = updated;
+      saveActiveProfile({ history: updated });
+    }
+    setState({ screen: 'sessionResult', sessionAnswers: newAnswers, sessionScore: newScore });
+  } else {
+    setState({
+      sessionCurrentQ: state.sessionCurrentQ + 1,
+      sessionAnswers: newAnswers,
+      sessionScore: newScore,
+      sessionSelected: null,
+      sessionRevealed: false
+    });
+  }
+}
+
+// ── Text-to-Speech ─────────────────────────────────────────────────────
+function speak(text, btnEl) {
+  if (!window.speechSynthesis) return;
+  // Stop any ongoing speech
+  window.speechSynthesis.cancel();
+  // Remove speaking class from all buttons
+  document.querySelectorAll('.btn-speak.speaking').forEach(b => b.classList.remove('speaking'));
+  if (btnEl) {
+    btnEl.classList.add('speaking');
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'en-US';
+    utt.rate = 0.88;
+    utt.pitch = 1.05;
+    // Prefer a natural-sounding English voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.lang.startsWith('en') && /samantha|karen|moira|victoria|daniel|alex|google us|microsoft|zira/i.test(v.name))
+      || voices.find(v => v.lang.startsWith('en'));
+    if (preferred) utt.voice = preferred;
+    utt.onend = () => btnEl.classList.remove('speaking');
+    utt.onerror = () => btnEl.classList.remove('speaking');
+    window.speechSynthesis.speak(utt);
+  }
+}
+
+// ── Tab bar navigation ─────────────────────────────────────────────────
+function tabNav(tab) {
+  if (tab === 'home') {
+    if (state.screen === 'profiles') return;
+    setState({ screen: state.level ? 'welcome' : 'welcome' });
+  } else if (tab === 'lesson') {
+    if (!state.level) { alert('Complete the placement test first!'); return; }
+    if (state.lesson) setState({ screen: 'lesson' });
+    else setState({ screen: 'themePicker' });
+  } else if (tab === 'theme') {
+    if (!state.level) { alert('Complete the placement test first!'); return; }
+    setState({ screen: 'themePicker' });
+  } else if (tab === 'history') {
+    setState({ screen: 'history', historyEntry: null });
+  } else if (tab === 'level') {
+    if (!state.level) { alert('Complete the placement test first!'); return; }
+    setState({ screen: 'levelUp', levelUpTarget: null });
+  }
+}
+
+function syncTabBar() {
+  const screenToTab = {
+    welcome: 'home', profiles: 'home', loading: null,
+    quiz: 'home', result: 'home',
+    lesson: 'lesson', themePicker: 'theme', sessionQuiz: 'lesson', sessionResult: 'lesson',
+    history: 'history', historyDetail: 'history',
+    levelUp: 'level',
+  };
+  const active = screenToTab[state.screen];
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.id === `tab-${active}`);
+  });
+}
+
+// ── Render ─────────────────────────────────────────────────────────────
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = screens[state.screen]();
+  attachEvents();
+  syncTabBar();
+  // Update header profile info
+  const profile = getActiveProfile();
+  const avatarEl = document.getElementById('headerProfileAvatar');
+  const nameEl = document.getElementById('headerProfileName');
+  if (avatarEl && profile) avatarEl.textContent = profile.avatar || '👤';
+  if (nameEl && profile) nameEl.textContent = profile.name;
+  // Scroll to top on screen change
+  window.scrollTo(0, 0);
+}
+
+function attachEvents() {
+  // Welcome
+  el('startBtn')?.addEventListener('click', generateQuiz);
+
+  // History header button — now handled by tab bar, but keep for back-compat
+  el('historyHeaderBtn')?.addEventListener('click', () => setState({ screen: 'history', historyEntry: null }));
+  // Profile switch
+  el('profileSwitchBtn')?.addEventListener('click', () => setState({ screen: 'profiles', profileCreating: false, profileError: '' }));
+  el('historyBackBtn')?.addEventListener('click', () => setState({ screen: state.lesson ? 'lesson' : (state.level ? 'result' : 'welcome') }));
+  document.querySelectorAll('.history-filter-btn').forEach(b => b.addEventListener('click', () => setState({ historyFilter: b.dataset.filter })));
+  document.querySelectorAll('.history-entry-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const entry = state.history.find(h => h.id === +b.dataset.id);
+      if (entry) setState({ historyEntry: entry, screen: 'historyDetail' });
+    });
+  });
+  el('clearHistoryBtn')?.addEventListener('click', () => {
+    if (confirm('Clear all lesson history? This cannot be undone.')) {
+      const history = [];
+      state.history = history;
+      saveActiveProfile({ history });
+      setState({ history: [], screen: 'history' });
+    }
+  });
+
+  // Profile screen
+  el('profilesNewBtn')?.addEventListener('click', () => setState({ profileCreating: true, profileNewName: '', profileNewAvatar: '🌸', profileError: '' }));
+  el('profilesCancelBtn')?.addEventListener('click', () => setState({ profileCreating: false, profileError: '' }));
+  document.querySelectorAll('.avatar-opt').forEach(b => b.addEventListener('click', () => setState({ profileNewAvatar: b.dataset.avatar })));
+  el('profileNameInput')?.addEventListener('input', e => { state.profileNewName = e.target.value; });
+  el('profileCreateConfirmBtn')?.addEventListener('click', () => {
+    const name = (state.profileNewName || '').trim();
+    if (!name) { setState({ profileError: 'Please enter a name.' }); return; }
+    if (name.length > 20) { setState({ profileError: 'Name must be 20 characters or less.' }); return; }
+    const existing = loadProfiles();
+    if (existing.find(p => p.name.toLowerCase() === name.toLowerCase())) {
+      setState({ profileError: 'A profile with this name already exists.' }); return;
+    }
+    const newProfile = {
+      id: Date.now().toString(),
+      name,
+      avatar: state.profileNewAvatar,
+      createdAt: new Date().toISOString(),
+      level: null, streak: 0, lastLesson: null, history: [],
+    };
+    const profiles = [...existing, newProfile];
+    saveProfiles(profiles);
+    localStorage.setItem('ds_activeProfile', newProfile.id);
+    Object.assign(state, {
+      profiles, activeProfileId: newProfile.id,
+      screen: 'welcome', profileCreating: false,
+      level: null, streak: 0, lastLesson: null, history: [],
+      lesson: null, historyEntry: null,
+    });
+    render();
+  });
+  document.querySelectorAll('.profile-select-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const id = b.dataset.id;
+      const profiles = loadProfiles();
+      const profile = profiles.find(p => p.id === id);
+      if (!profile) return;
+      localStorage.setItem('ds_activeProfile', id);
+      Object.assign(state, {
+        profiles, activeProfileId: id,
+        screen: profile.level ? 'lesson' : 'welcome',
+        level: profile.level || null,
+        streak: profile.streak || 0,
+        lastLesson: profile.lastLesson || null,
+        history: profile.history || [],
+        lesson: null, historyEntry: null, error: null,
+      });
+      render();
+    });
+  });
+  document.querySelectorAll('.profile-delete-btn').forEach(b => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = b.dataset.id;
+      const profiles = loadProfiles();
+      const profile = profiles.find(p => p.id === id);
+      if (!profile) return;
+      if (!confirm(`Delete profile "${profile.name}"? All history will be lost.`)) return;
+      const updated = profiles.filter(p => p.id !== id);
+      saveProfiles(updated);
+      const isActive = state.activeProfileId === id;
+      if (isActive) {
+        localStorage.removeItem('ds_activeProfile');
+        Object.assign(state, {
+          profiles: updated, activeProfileId: null,
+          screen: 'profiles', profileCreating: false,
+          level: null, lesson: null, history: [], streak: 0,
+        });
+      } else {
+        setState({ profiles: updated });
+      }
+      render();
+    });
+  });
+
+  // History detail
+  el('historyDetailBackBtn')?.addEventListener('click', () => setState({ screen: 'history', historyEntry: null }));
+
+  // Quiz
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectOption(+btn.dataset.idx));
+  });
+  el('nextBtn')?.addEventListener('click', nextQuestion);
+
+  // Result
+  el('startLessonBtn')?.addEventListener('click', () => setState({ screen: 'themePicker' }));
+  el('retakeBtn')?.addEventListener('click', generateQuiz);
+
+  // Theme picker
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.theme;
+      setState({ selectedTheme: theme });
+      generateLesson(state.level, theme);
+    });
+  });
+  el('surpriseBtn')?.addEventListener('click', () => {
+    const themes = ['slang','travel','food','work','shopping','health','social','technology','home','emotions','nature','education','entertainment'];
+    const random = themes[Math.floor(Math.random() * themes.length)];
+    setState({ selectedTheme: random });
+    generateLesson(state.level, random);
+  });
+  el('backBtn')?.addEventListener('click', () => setState({ screen: state.lesson ? 'lesson' : 'result' }));
+
+  // Lesson
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => setState({ lessonTab: tab.dataset.tab }));
+  });
+  document.querySelectorAll('.vocab-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const idx = +card.dataset.idx;
+      setState({ expandedVocab: state.expandedVocab === idx ? null : idx });
+    });
+  });
+  el('refreshVocabBtn')?.addEventListener('click', refreshVocab);
+
+  // Speak buttons — vocab words, phrases, examples
+  document.querySelectorAll('.btn-speak').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation(); // don't expand/collapse the card
+      speak(btn.dataset.text, btn);
+    });
+  });
+  // Session Quiz
+  document.querySelectorAll('.session-option-btn').forEach(btn => {
+    btn.addEventListener('click', () => selectSessionOption(+btn.dataset.idx));
+  });
+  el('sessionNextBtn')?.addEventListener('click', nextSessionQuestion);
+
+  // Lesson — replace "New Lesson" with "Take Quiz" shown after viewing
+  el('startSessionQuizBtn')?.addEventListener('click', generateSessionQuiz);
+  el('newLessonBtn')?.addEventListener('click', () => setState({ screen: 'themePicker' }));
+  el('changeLevelBtn')?.addEventListener('click', () => setState({ screen: 'levelUp', levelUpTarget: null }));
+
+  // Level Up screen
+  el('levelUpBackBtn')?.addEventListener('click', () => setState({ screen: state.lesson ? 'lesson' : 'result' }));
+  document.querySelectorAll('.level-node:not(.locked)').forEach(node => {
+    node.addEventListener('click', () => {
+      const lvl = node.dataset.level;
+      if (lvl !== state.level) setState({ levelUpTarget: lvl });
+    });
+  });
+  el('levelUpConfirmBtn')?.addEventListener('click', () => {
+    const target = state.levelUpTarget;
+    if (!target) return;
+    state.level = target;
+    saveActiveProfile({ level: target });
+    document.getElementById('headerBadge').textContent = `Level ${target}`;
+    setState({ screen: 'themePicker', levelUpTarget: null, lesson: null });
+  });
+  el('retakeTestBtn')?.addEventListener('click', generateQuiz);
+
+  // Session Result
+  el('newLessonFromResultBtn')?.addEventListener('click', () => setState({ screen: 'themePicker' }));
+  el('reviewLessonBtn')?.addEventListener('click', () => setState({ screen: 'lesson' }));
+}
+
+function el(id) { return document.getElementById(id); }
+
+// ── Screens ────────────────────────────────────────────────────────────
+const screens = {
+
+  profiles: () => {
+    const profiles = state.profiles;
+    const creating = state.profileCreating;
+    const sel = state.profileNewAvatar;
+    const fmtDate = iso => new Date(iso).toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
+    const levelNames = { A1:'Beginner', A2:'Elementary', B1:'Intermediate', B2:'Upper-Int.', C1:'Advanced' };
+
+    return `
+    <div class="profiles-wrap">
+      <div class="profiles-side">
+        <div style="position:absolute;inset:0;pointer-events:none">
+          <div class="dot-deco" style="width:110px;height:110px;background:#c8883a;top:-25px;right:-25px;position:absolute"></div>
+          <div class="dot-deco" style="width:50px;height:50px;background:#fff;top:38%;left:-14px;position:absolute"></div>
+          <div class="dot-deco" style="width:26px;height:26px;background:#e8a84a;bottom:140px;right:28px;position:absolute"></div>
+        </div>
+        <!-- Illustrated woman with multiple colour swatches — welcoming pose -->
+        <svg class="char" viewBox="0 0 230 540" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="115" cy="425" rx="82" ry="25" fill="#c8883a" opacity="0.18"/>
+          <!-- legs -->
+          <rect x="79" y="362" width="26" height="78" rx="13" fill="#2a1a0e"/>
+          <rect x="125" y="362" width="26" height="78" rx="13" fill="#2a1a0e"/>
+          <ellipse cx="92" cy="440" rx="16" ry="8" fill="#1a0e06"/>
+          <ellipse cx="138" cy="440" rx="16" ry="8" fill="#1a0e06"/>
+          <!-- dress — purple elegant -->
+          <path d="M68 296 Q72 378 79 408 Q115 422 151 408 Q158 378 162 296Z" fill="#7b68c8"/>
+          <rect x="74" y="200" width="82" height="108" rx="20" fill="#7b68c8"/>
+          <path d="M98 200 Q115 218 132 200" stroke="#9d8fe8" stroke-width="2.5" fill="none"/>
+          <!-- profile cards held in left hand -->
+          <rect x="38" y="215" width="30" height="14" rx="7" fill="#d4956a" transform="rotate(20 38 215)"/>
+          <rect x="24" y="222" width="28" height="13" rx="6.5" fill="#d4956a" transform="rotate(-5 24 222)"/>
+          <!-- cards fan -->
+          <rect x="10" y="230" width="42" height="32" rx="6" fill="#fff" opacity="0.9" transform="rotate(-15 10 230)"/>
+          <rect x="14" y="228" width="42" height="32" rx="6" fill="#f2ead8" opacity="0.85" transform="rotate(-5 14 228)"/>
+          <rect x="18" y="226" width="42" height="32" rx="6" fill="#fef9f0" opacity="0.95" transform="rotate(6 18 226)"/>
+          <!-- card faces -->
+          <circle cx="28" cy="237" r="4" fill="#c8883a" opacity="0.8"/>
+          <rect x="34" y="234" width="18" height="2.5" rx="1.2" fill="#ddd5c0"/>
+          <rect x="34" y="238" width="12" height="2" rx="1" fill="#ddd5c0" opacity="0.7"/>
+          <circle cx="50" cy="240" r="4" fill="#6b8f71" opacity="0.85"/>
+          <rect x="56" y="237" width="14" height="2.5" rx="1.2" fill="#ddd5c0" transform="rotate(6 56 237)"/>
+          <!-- right arm pointing -->
+          <rect x="148" y="210" width="34" height="14" rx="7" fill="#d4956a" transform="rotate(-20 148 210)"/>
+          <rect x="166" y="198" width="28" height="14" rx="7" fill="#d4956a" transform="rotate(8 166 198)"/>
+          <circle cx="186" cy="192" r="11" fill="#d4956a"/>
+          <!-- neck -->
+          <rect x="104" y="185" width="18" height="22" rx="9" fill="#d4956a"/>
+          <!-- head -->
+          <ellipse cx="113" cy="162" rx="34" ry="40" fill="#d4956a"/>
+          <!-- long straight hair -->
+          <path d="M79 146 Q76 110 86 84 Q97 58 113 54 Q129 58 140 84 Q150 110 147 146 Q136 122 113 120 Q90 122 79 146Z" fill="#1a0e06"/>
+          <path d="M79 146 Q68 192 72 268 Q78 246 84 224" fill="#1a0e06"/>
+          <path d="M147 146 Q158 192 154 268 Q148 246 142 224" fill="#1a0e06"/>
+          <!-- hair shine -->
+          <path d="M96 60 Q106 55 113 54" stroke="#3d2010" stroke-width="3" fill="none" opacity="0.45"/>
+          <!-- face — warm smile welcoming -->
+          <ellipse cx="102" cy="160" rx="5.5" ry="6.5" fill="#1a0e06"/>
+          <ellipse cx="124" cy="160" rx="5.5" ry="6.5" fill="#1a0e06"/>
+          <ellipse cx="103.5" cy="158" rx="2" ry="2" fill="white" opacity="0.85"/>
+          <ellipse cx="125.5" cy="158" rx="2" ry="2" fill="white" opacity="0.85"/>
+          <path d="M94 152 Q102 146 110 149" stroke="#1a0e06" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M116 149 Q124 146 132 152" stroke="#1a0e06" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M104 174 Q113 183 122 174" stroke="#c46a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <ellipse cx="91" cy="170" rx="8" ry="4.5" fill="#e8905a" opacity="0.28"/>
+          <ellipse cx="135" cy="170" rx="8" ry="4.5" fill="#e8905a" opacity="0.28"/>
+          <!-- earring -->
+          <circle cx="78" cy="168" r="3.5" fill="#e8a84a"/>
+          <ellipse cx="78" cy="176" rx="2.5" ry="4" fill="#c8883a" opacity="0.85"/>
+          <!-- welcome speech bubble -->
+          <rect x="140" y="60" width="82" height="48" rx="12" fill="white" opacity="0.95"/>
+          <polygon points="150,108 158,122 170,108" fill="white" opacity="0.95"/>
+          <text x="181" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a2744" font-weight="bold">Who's</text>
+          <text x="181" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a2744" font-weight="bold">learning</text>
+          <text x="181" y="108" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c8883a" font-weight="bold">today? ✨</text>
+        </svg>
+      </div>
+
+      <div class="profiles-content">
+        ${!creating ? `
+          <div class="overline" style="margin-bottom:6px">Profiles</div>
+          <h2 style="font-size:1.5rem;margin-bottom:6px">Who's learning today?</h2>
+          <p style="color:var(--muted);font-size:0.86rem;margin-bottom:22px;line-height:1.6">Select your profile to pick up where you left off, or create a new one.</p>
+
+          ${profiles.length === 0 ? `
+            <div style="text-align:center;padding:24px 0;color:var(--muted);font-size:0.9rem;margin-bottom:16px">
+              <div style="font-size:2.5rem;margin-bottom:10px">👋</div>
+              No profiles yet — create your first one!
+            </div>` : `
+            <div style="margin-bottom:14px">
+              ${profiles.map(p => `
+                <div class="profile-card-btn profile-select-btn" data-id="${p.id}" style="cursor:pointer">
+                  <div class="profile-avatar-circle">${p.avatar}</div>
+                  <div class="profile-info">
+                    <div class="profile-name-txt">${p.name}</div>
+                    <div class="profile-meta">
+                      ${p.level ? `<span>🏷 ${levelNames[p.level]||p.level}</span>` : '<span>🆕 New learner</span>'}
+                      ${p.streak > 0 ? `<span>🔥 ${p.streak}-day streak</span>` : ''}
+                      <span>📚 ${(p.history||[]).length} lessons</span>
+                    </div>
+                  </div>
+                  <button class="profile-delete-btn" data-id="${p.id}" title="Delete profile">🗑</button>
+                </div>`).join('')}
+            </div>`}
+
+          <button class="add-profile-btn" id="profilesNewBtn">
+            <div style="width:36px;height:36px;border-radius:10px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0">＋</div>
+            Add new profile
+          </button>
+        ` : `
+          <!-- Create profile form -->
+          <div class="overline" style="margin-bottom:6px">New Profile</div>
+          <h2 style="font-size:1.4rem;margin-bottom:6px">Create your profile</h2>
+          <p style="color:var(--muted);font-size:0.84rem;margin-bottom:20px">Choose an avatar and enter your name.</p>
+
+          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Choose your avatar</div>
+          <div class="avatar-grid">
+            ${AVATARS.map(a => `<button class="avatar-opt${sel===a?' selected':''}" data-avatar="${a}">${a}</button>`).join('')}
+          </div>
+
+          <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:8px">Your name</div>
+          <input class="profile-input" id="profileNameInput" type="text" maxlength="20" placeholder="e.g. Mei, Alex, Sara…" value="${state.profileNewName}" autocomplete="off" />
+
+          ${state.profileError ? `<div class="error-box" style="margin-bottom:14px">⚠️ ${state.profileError}</div>` : ''}
+
+          <button class="btn-primary" id="profileCreateConfirmBtn" style="margin-bottom:10px">
+            ${sel} &nbsp;Create Profile
+          </button>
+          <button class="btn-secondary" id="profilesCancelBtn" style="width:100%;justify-content:center">← Back</button>
+        `}
+      </div>
+    </div>`;
+  },
+
+  welcome: () => `
+    <div style="min-height:calc(100vh - 56px - 68px);display:flex;flex-direction:column;">
+      <!-- Hero banner with character -->
+      <div style="background:linear-gradient(160deg,#1a2744 0%,#2d3f6e 60%,#3d5494 100%);padding:0;position:relative;overflow:hidden;height:220px;flex-shrink:0">
+        <div style="width:130px;height:130px;background:#c8883a;border-radius:50%;position:absolute;top:-50px;right:-40px;opacity:0.18"></div>
+        <div style="width:50px;height:50px;background:#fff;border-radius:50%;position:absolute;bottom:30px;left:-10px;opacity:0.13"></div>
+        <!-- Compact illustrated woman -->
+        <svg viewBox="0 0 260 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%)">
+          <ellipse cx="130" cy="210" rx="80" ry="16" fill="#c8883a" opacity="0.2"/>
+          <rect x="96" y="160" width="22" height="52" rx="11" fill="#2a1a0e"/>
+          <rect x="142" y="160" width="22" height="52" rx="11" fill="#2a1a0e"/>
+          <ellipse cx="107" cy="212" rx="14" ry="7" fill="#1a0e06"/>
+          <ellipse cx="153" cy="212" rx="14" ry="7" fill="#1a0e06"/>
+          <path d="M82 120 Q86 168 96 188 Q130 198 164 188 Q174 168 178 120Z" fill="#c8883a"/>
+          <rect x="88" y="72" width="84" height="58" rx="18" fill="#c8883a"/>
+          <path d="M108 72 Q130 88 152 72" stroke="#e8a84a" stroke-width="2" fill="none"/>
+          <rect x="44" y="82" width="50" height="14" rx="7" fill="#d4956a" transform="rotate(12 44 82)"/>
+          <rect x="28" y="90" width="40" height="14" rx="7" fill="#d4956a" transform="rotate(-6 28 90)"/>
+          <!-- book -->
+          <rect x="18" y="96" width="48" height="36" rx="5" fill="#fff" opacity="0.92"/>
+          <rect x="18" y="96" width="24" height="36" rx="5" fill="#f2ead8"/>
+          <line x1="42" y1="98" x2="42" y2="130" stroke="#ddd5c0" stroke-width="1.5"/>
+          <line x1="48" y1="106" x2="62" y2="106" stroke="#c8883a" stroke-width="1"/>
+          <line x1="48" y1="112" x2="62" y2="112" stroke="#c8883a" stroke-width="1"/>
+          <rect x="166" y="82" width="50" height="14" rx="7" fill="#d4956a" transform="rotate(-12 166 82)"/>
+          <rect x="192" y="90" width="40" height="14" rx="7" fill="#d4956a" transform="rotate(6 192 90)"/>
+          <rect x="122" y="57" width="16" height="18" rx="8" fill="#d4956a"/>
+          <ellipse cx="130" cy="46" rx="30" ry="34" fill="#d4956a"/>
+          <path d="M100 36 Q96 18 104 6 Q113 -2 130 0 Q147 -2 156 6 Q164 18 160 36 Q150 20 130 18 Q110 20 100 36Z" fill="#1a0e06"/>
+          <path d="M100 36 Q90 62 94 90 Q100 75 106 60" fill="#1a0e06"/>
+          <path d="M160 36 Q170 62 166 90 Q160 75 154 60" fill="#1a0e06"/>
+          <ellipse cx="118" cy="44" rx="5" ry="6" fill="#1a0e06"/>
+          <ellipse cx="142" cy="44" rx="5" ry="6" fill="#1a0e06"/>
+          <ellipse cx="119.5" cy="42.5" rx="1.8" ry="1.8" fill="white" opacity="0.85"/>
+          <ellipse cx="143.5" cy="42.5" rx="1.8" ry="1.8" fill="white" opacity="0.85"/>
+          <path d="M120 56 Q130 63 140 56" stroke="#c46a5a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="88" cy="50" r="3" fill="#e8a84a"/>
+          <!-- speech bubble -->
+          <rect x="156" y="4" width="88" height="44" rx="11" fill="white" opacity="0.95"/>
+          <polygon points="166,48 172,60 182,48" fill="white" opacity="0.95"/>
+          <text x="200" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a2744" font-weight="bold">Hello! Let's</text>
+          <text x="200" y="36" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c8883a" font-weight="bold">learn English ✨</text>
+        </svg>
+      </div>
+      <!-- Content -->
+      <div style="padding:20px 16px;flex:1;display:flex;flex-direction:column">
+        <div class="overline" style="margin-bottom:6px">Your Daily English Companion</div>
+        <h1 style="font-size:1.6rem;margin-bottom:10px">Speak English <em>naturally</em> every day</h1>
+        <p style="font-size:0.88rem;color:var(--muted);line-height:1.65;margin-bottom:20px">A quick placement quiz finds your level — then you get daily vocabulary and phrases tailored just for you.</p>
+        ${state.error ? `<div class="error-box">⚠️ ${state.error}</div>` : ''}
+        <div class="features" style="margin-bottom:20px">
+          <div class="feat"><div class="feat-icon">🎯</div><div class="feat-text"><strong>Vocab Placement</strong>Find your perfect level</div></div>
+          <div class="feat"><div class="feat-icon">💬</div><div class="feat-text"><strong>Daily Phrases</strong>Real conversations</div></div>
+          <div class="feat"><div class="feat-icon">📚</div><div class="feat-text"><strong>Vocabulary</strong>5 new words daily</div></div>
+          <div class="feat"><div class="feat-icon">🔥</div><div class="feat-text"><strong>Streaks</strong>Build a habit</div></div>
+        </div>
+        <button class="btn-primary" id="startBtn" style="margin-top:auto">Take Placement Test →</button>
+      </div>
+    </div>`,
+
+  loading: () => `
+    <div class="card">
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Preparing your content…</p>
+      </div>
+    </div>`,
+
+  quiz: () => {
+    const q = state.questions[state.currentQ];
+    if (!q) return '<div class="card"><div class="loading-state"><div class="spinner"></div></div></div>';
+    const pct = ((state.currentQ) / state.questions.length) * 100;
+    const letters = ['A','B','C','D'];
+    const typeLabels = { definition:'📖 Definition', fill_blank:'✏️ Fill in the Blank', phrase_meaning:'💬 Phrase Meaning', synonym:'🔄 Synonym', context:'🗣 Context' };
+    const typeLabel = typeLabels[q.type] || '📝 Vocabulary';
+    return `
+    <div class="card">
+      <div class="quiz-progress">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="progress-label">${state.currentQ + 1} / ${state.questions.length}</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+        <div class="level-tag" style="margin-bottom:0">🏷 Level ${q.level}</div>
+        <div class="quiz-type-tag" style="margin-bottom:0">${typeLabel}</div>
+      </div>
+      <h2>${q.question}</h2>
+      <div class="options">
+        ${q.options.map((opt, i) => {
+          let cls = '';
+          if (state.revealed) {
+            if (i === q.answer) cls = 'correct';
+            else if (i === state.selected && i !== q.answer) cls = 'incorrect';
+          } else if (i === state.selected) cls = 'selected';
+          return `<button class="option-btn ${cls}" data-idx="${i}">
+            <span class="option-letter">${letters[i]}</span>
+            ${opt}
+          </button>`;
+        }).join('')}
+      </div>
+      ${state.revealed ? `
+        <div class="feedback-box ${state.selected === q.answer ? 'correct' : 'incorrect'}">
+          ${state.selected === q.answer ? '✅' : '❌'}
+          <span>${q.explanation}</span>
+        </div>
+        <button class="btn-primary" id="nextBtn">
+          ${state.currentQ + 1 >= state.questions.length ? 'See My Results →' : 'Next Question →'}
+        </button>` : ''}
+    </div>`;
+  },
+
+  result: () => {
+    const pct = Math.round((state.score / state.questions.length) * 100);
+    const levelNames = { A1: 'Beginner', A2: 'Elementary', B1: 'Intermediate', B2: 'Upper-Intermediate', C1: 'Advanced' };
+    const desc = {
+      A1: 'You\'re just starting out — perfect! We\'ll build your foundation with essential daily words and greetings.',
+      A2: 'You know the basics. Let\'s expand your everyday vocabulary and simple conversations.',
+      B1: 'You have a good foundation! Let\'s work on more natural expressions and complex phrases.',
+      B2: 'You\'re conversational! Let\'s polish your vocabulary with nuanced expressions.',
+      C1: 'You\'re advanced! We\'ll focus on sophisticated vocabulary and idioms for fluent conversation.'
+    };
+    return `
+    <div class="illus-card">
+      <div class="illus-panel">
+        <div class="illus-panel-deco">
+          <div class="dot-deco" style="width:100px;height:100px;background:#e8a84a;top:-20px;left:-20px"></div>
+          <div class="dot-deco" style="width:50px;height:50px;background:#fff;bottom:100px;right:-10px"></div>
+        </div>
+        <!-- Celebrating illustrated woman -->
+        <svg class="char" viewBox="0 0 260 540" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="130" cy="430" rx="85" ry="25" fill="#e8a84a" opacity="0.2"/>
+          <!-- Confetti -->
+          <rect x="60" y="60" width="10" height="10" rx="2" fill="#e8a84a" opacity="0.8" transform="rotate(25 60 60)"/>
+          <rect x="180" y="80" width="8" height="8" rx="2" fill="#fff" opacity="0.7" transform="rotate(-15 180 80)"/>
+          <rect x="40" y="130" width="6" height="12" rx="2" fill="#c8883a" opacity="0.6" transform="rotate(40 40 130)"/>
+          <rect x="210" y="110" width="6" height="14" rx="2" fill="#6b8f71" opacity="0.7" transform="rotate(-30 210 110)"/>
+          <circle cx="75" cy="95" r="5" fill="#fff" opacity="0.5"/>
+          <circle cx="195" cy="140" r="4" fill="#e8a84a" opacity="0.6"/>
+          <!-- legs -->
+          <rect x="92" y="370" width="26" height="75" rx="13" fill="#2a1a0e"/>
+          <rect x="142" y="370" width="26" height="75" rx="13" fill="#2a1a0e"/>
+          <ellipse cx="105" cy="445" rx="18" ry="9" fill="#1a0e06"/>
+          <ellipse cx="155" cy="445" rx="18" ry="9" fill="#1a0e06"/>
+          <!-- dress - celebration pose -->
+          <path d="M78 300 Q82 385 92 415 Q130 428 168 415 Q178 385 182 300 Z" fill="#6b8f71"/>
+          <rect x="84" y="208" width="92" height="108" rx="20" fill="#6b8f71"/>
+          <path d="M112 208 Q130 225 148 208" stroke="#8bb891" stroke-width="2" fill="none"/>
+          <!-- arms raised in celebration -->
+          <rect x="46" y="190" width="42" height="16" rx="8" fill="#d4956a" transform="rotate(-50 46 190)"/>
+          <rect x="26" y="158" width="36" height="16" rx="8" fill="#d4956a" transform="rotate(-30 26 158)"/>
+          <rect x="172" y="190" width="42" height="16" rx="8" fill="#d4956a" transform="rotate(50 172 190)"/>
+          <rect x="198" y="158" width="36" height="16" rx="8" fill="#d4956a" transform="rotate(30 198 158)"/>
+          <!-- hands -->
+          <circle cx="22" cy="148" r="10" fill="#d4956a"/>
+          <circle cx="234" cy="148" r="10" fill="#d4956a"/>
+          <!-- neck -->
+          <rect x="121" y="188" width="18" height="24" rx="9" fill="#d4956a"/>
+          <!-- head -->
+          <ellipse cx="130" cy="166" rx="36" ry="40" fill="#d4956a"/>
+          <!-- hair updo elegant -->
+          <path d="M94 150 Q90 115 100 88 Q112 62 130 58 Q148 62 160 88 Q170 115 166 150 Q152 128 130 126 Q108 128 94 150Z" fill="#1a0e06"/>
+          <!-- bun -->
+          <ellipse cx="130" cy="60" rx="22" ry="18" fill="#1a0e06"/>
+          <ellipse cx="130" cy="58" rx="18" ry="14" fill="#2a1a0e"/>
+          <!-- hair pin -->
+          <rect x="144" y="52" width="2" height="20" rx="1" fill="#e8a84a"/>
+          <circle cx="145" cy="52" r="4" fill="#e8a84a"/>
+          <!-- face - big smile -->
+          <ellipse cx="116" cy="163" rx="6" ry="7" fill="#1a0e06"/>
+          <ellipse cx="144" cy="163" rx="6" ry="7" fill="#1a0e06"/>
+          <ellipse cx="118" cy="161" rx="2.5" ry="2.5" fill="white" opacity="0.85"/>
+          <ellipse cx="146" cy="161" rx="2.5" ry="2.5" fill="white" opacity="0.85"/>
+          <path d="M108 156 Q116 150 124 153" stroke="#1a0e06" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M136 153 Q144 150 152 156" stroke="#1a0e06" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- big smile -->
+          <path d="M116 178 Q130 194 144 178" stroke="#c46a5a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M116 178 Q130 190 144 178 Q130 196 116 178Z" fill="#c46a5a" opacity="0.55"/>
+          <!-- blush -->
+          <ellipse cx="104" cy="175" rx="9" ry="5" fill="#e8905a" opacity="0.3"/>
+          <ellipse cx="156" cy="175" rx="9" ry="5" fill="#e8905a" opacity="0.3"/>
+          <!-- earrings -->
+          <circle cx="93" cy="172" r="4" fill="#e8a84a"/>
+          <circle cx="93" cy="180" r="3" fill="#c8883a"/>
+          <!-- level star badge -->
+          <circle cx="168" cy="210" r="22" fill="#e8a84a"/>
+          <text x="168" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#1a2744" font-weight="bold">LEVEL</text>
+          <text x="168" y="221" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1a2744" font-weight="bold">${state.level||'?'}</text>
+        </svg>
+      </div>
+      <div class="illus-content">
+        <div class="result-header" style="text-align:left;margin-bottom:24px">
+          <div class="overline" style="margin-bottom:6px">Placement Complete</div>
+          <h2 style="font-size:1.9rem">${levelNames[state.level]}</h2>
+          <p style="color:var(--muted);font-size:0.92rem;margin-top:6px">${desc[state.level]}</p>
+        </div>
+        <div class="score-row">
+          <div class="score-item"><span class="score-num">${state.score}/${state.questions.length}</span><span class="score-label">Correct</span></div>
+          <div class="score-item"><span class="score-num">${pct}%</span><span class="score-label">Accuracy</span></div>
+          <div class="score-item"><span class="score-num">${state.level}</span><span class="score-label">Your Level</span></div>
+        </div>
+        ${state.error ? `<div class="error-box">⚠️ ${state.error}</div>` : ''}
+        <button class="btn-primary" id="startLessonBtn" style="margin-bottom:12px">Start Today's Lesson →</button>
+        <button class="btn-secondary" id="retakeBtn" style="width:100%;justify-content:center;">↩ Retake Placement Test</button>
+      </div>
+    </div>`;
+  },
+
+  themePicker: () => {
+    const themes = [
+      { id: 'slang',        emoji: '🔥',  label: 'Trending Slangs', desc: 'Viral phrases & internet speak', hot: true },
+      { id: 'travel',      emoji: '✈️',  label: 'Travel',         desc: 'Airports, hotels, directions' },
+      { id: 'food',        emoji: '🍽️',  label: 'Food & Dining',  desc: 'Restaurants, recipes, taste' },
+      { id: 'work',        emoji: '💼',  label: 'Work & Career',  desc: 'Meetings, emails, colleagues' },
+      { id: 'shopping',    emoji: '🛍️',  label: 'Shopping',       desc: 'Prices, sizes, bargaining' },
+      { id: 'health',      emoji: '🏥',  label: 'Health',         desc: 'Doctor, symptoms, wellness' },
+      { id: 'social',      emoji: '🎉',  label: 'Social Life',    desc: 'Making plans, small talk' },
+      { id: 'technology',  emoji: '💻',  label: 'Technology',     desc: 'Apps, internet, gadgets' },
+      { id: 'home',        emoji: '🏠',  label: 'Home & Family',  desc: 'Chores, relationships, daily life' },
+      { id: 'emotions',    emoji: '💬',  label: 'Feelings',       desc: 'Emotions, reactions, opinions' },
+      { id: 'nature',      emoji: '🌿',  label: 'Nature & Weather', desc: 'Seasons, outdoors, environment' },
+      { id: 'education',   emoji: '📚',  label: 'Education',      desc: 'School, studying, learning' },
+      { id: 'entertainment',emoji: '🎬', label: 'Entertainment',  desc: 'Movies, music, books, games' },
+    ];
+    const sel = state.selectedTheme;
+    return `
+    <div class="illus-card">
+      <div class="illus-panel" style="min-height:480px">
+        <div class="illus-panel-deco">
+          <div class="dot-deco" style="width:110px;height:110px;background:#c8883a;top:-25px;right:-25px;position:absolute"></div>
+          <div class="dot-deco" style="width:55px;height:55px;background:#fff;top:45%;left:-15px;position:absolute"></div>
+          <div class="dot-deco" style="width:28px;height:28px;background:#e8a84a;bottom:120px;right:30px;position:absolute"></div>
+        </div>
+        <!-- Illustrated woman thinking/choosing -->
+        <svg class="char" viewBox="0 0 260 540" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="130" cy="425" rx="88" ry="28" fill="#c8883a" opacity="0.16"/>
+          <!-- legs -->
+          <rect x="90" y="368" width="26" height="78" rx="13" fill="#2a1a0e"/>
+          <rect x="144" y="368" width="26" height="78" rx="13" fill="#2a1a0e"/>
+          <ellipse cx="103" cy="446" rx="17" ry="8" fill="#1a0e06"/>
+          <ellipse cx="157" cy="446" rx="17" ry="8" fill="#1a0e06"/>
+          <!-- dress - warm terracotta -->
+          <path d="M78 305 Q83 385 90 415 Q130 430 170 415 Q177 385 182 305 Z" fill="#c46a5a"/>
+          <rect x="84" y="206" width="92" height="112" rx="20" fill="#c46a5a"/>
+          <path d="M110 206 Q130 224 150 206" stroke="#e8905a" stroke-width="2.5" fill="none"/>
+          <!-- left arm — hand on chin thinking -->
+          <rect x="56" y="218" width="36" height="16" rx="8" fill="#d4956a" transform="rotate(15 56 218)"/>
+          <rect x="44" y="228" width="30" height="16" rx="8" fill="#d4956a" transform="rotate(-10 44 228)"/>
+          <circle cx="42" cy="244" r="12" fill="#d4956a"/>
+          <!-- right arm relaxed down -->
+          <rect x="168" y="218" width="36" height="16" rx="8" fill="#d4956a" transform="rotate(-8 168 218)"/>
+          <rect x="190" y="228" width="28" height="16" rx="8" fill="#d4956a" transform="rotate(12 190 228)"/>
+          <!-- neck -->
+          <rect x="120" y="188" width="20" height="24" rx="10" fill="#d4956a"/>
+          <!-- head -->
+          <ellipse cx="130" cy="166" rx="37" ry="42" fill="#d4956a"/>
+          <!-- long wavy hair -->
+          <path d="M93 148 Q88 112 98 84 Q110 56 130 52 Q150 56 162 84 Q172 112 167 148 Q154 124 130 122 Q106 124 93 148Z" fill="#3d1f0a"/>
+          <path d="M93 148 Q80 195 84 270 Q90 248 98 226" fill="#3d1f0a"/>
+          <path d="M167 148 Q180 195 176 270 Q170 248 162 226" fill="#3d1f0a"/>
+          <!-- wavy hair detail -->
+          <path d="M84 200 Q78 215 84 230 Q90 215 84 200Z" fill="#2a1408"/>
+          <path d="M176 200 Q182 215 176 230 Q170 215 176 200Z" fill="#2a1408"/>
+          <!-- hair highlight -->
+          <path d="M110 58 Q120 53 130 52" stroke="#6b3820" stroke-width="3" fill="none" opacity="0.5"/>
+          <!-- face — thoughtful expression -->
+          <ellipse cx="115" cy="164" rx="6" ry="7" fill="#1a0e06"/>
+          <ellipse cx="145" cy="164" rx="6" ry="7" fill="#1a0e06"/>
+          <ellipse cx="117" cy="162" rx="2" ry="2" fill="white" opacity="0.85"/>
+          <ellipse cx="147" cy="162" rx="2" ry="2" fill="white" opacity="0.85"/>
+          <!-- raised eyebrows (thinking) -->
+          <path d="M107 154 Q115 147 123 151" stroke="#3d1f0a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M137 151 Q145 147 153 154" stroke="#3d1f0a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- slight smile -->
+          <path d="M120 180 Q130 188 140 180" stroke="#c46a5a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- blush -->
+          <ellipse cx="104" cy="174" rx="9" ry="5" fill="#e8905a" opacity="0.28"/>
+          <ellipse cx="156" cy="174" rx="9" ry="5" fill="#e8905a" opacity="0.28"/>
+          <!-- earrings drop -->
+          <circle cx="92" cy="172" r="4" fill="#e8a84a"/>
+          <ellipse cx="92" cy="181" rx="3" ry="5" fill="#c8883a" opacity="0.85"/>
+          <!-- thought bubble -->
+          <circle cx="70" cy="120" r="5" fill="white" opacity="0.7"/>
+          <circle cx="60" cy="106" r="7" fill="white" opacity="0.8"/>
+          <circle cx="52" cy="90" r="9" fill="white" opacity="0.9"/>
+          <rect x="20" y="58" width="68" height="38" rx="12" fill="white" opacity="0.95"/>
+          <text x="54" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#7a6e5e">Which topic</text>
+          <text x="54" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#7a6e5e">today? 🤔</text>
+        </svg>
+      </div>
+      <div class="illus-content">
+        <div class="overline" style="margin-bottom:6px">Choose Your Theme</div>
+        <h2 style="font-size:1.55rem;margin-bottom:8px">What do you want to <em>talk about</em>?</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-bottom:22px;line-height:1.6">Pick a topic and we'll build your lesson around it. Or let us surprise you!</p>
+        <div class="theme-grid">
+          ${themes.map(t => `
+            <button class="theme-btn${sel===t.id?' active':''}${t.hot?' theme-btn-hot':''}" data-theme="${t.id}">
+              <div class="theme-icon-wrap">${t.emoji}</div>
+              <span class="theme-label">${t.label}${t.hot ? ' <span style="background:#ef4444;color:#fff;font-size:0.6rem;padding:1px 5px;border-radius:8px;vertical-align:middle;margin-left:3px">HOT</span>' : ''}<span style="display:block;font-size:0.7rem;font-weight:400;color:var(--muted);margin-top:2px">${t.desc}</span></span>
+            </button>`).join('')}
+        </div>
+        <button class="theme-surprise-btn" data-theme="surprise" id="surpriseBtn">
+          🎲 Surprise Me!
+        </button>
+        <button class="btn-secondary" style="width:100%;justify-content:center" id="backBtn">← Back</button>
+      </div>
+    </div>`;
+  },
+
+  levelUp: () => {
+    const LEVELS = [
+      { id: 'A1', name: 'Beginner',          desc: 'Basic greetings, simple words, everyday survival phrases.' },
+      { id: 'A2', name: 'Elementary',         desc: 'Short sentences, daily routines, simple conversations.' },
+      { id: 'B1', name: 'Intermediate',       desc: 'Express opinions, handle most travel situations, describe experiences.' },
+      { id: 'B2', name: 'Upper-Intermediate', desc: 'Fluent on familiar topics, understand nuance, argue a point.' },
+      { id: 'C1', name: 'Advanced',           desc: 'Sophisticated vocabulary, idioms, near-native fluency.' },
+    ];
+    const LEVEL_ORDER = ['A1','A2','B1','B2','C1'];
+    const cur = state.level;
+    const curIdx = LEVEL_ORDER.indexOf(cur);
+    const target = state.levelUpTarget;
+    const targetData = LEVELS.find(l => l.id === target);
+    const curData = LEVELS.find(l => l.id === cur);
+
+    return `
+    <div class="levelup-card">
+      <div class="levelup-banner">
+        <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.55);margin-bottom:8px">Your Learning Journey</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:4px">Choose Your Level</div>
+        <div style="font-size:0.88rem;color:rgba(255,255,255,0.65)">Currently at <strong style="color:#e8a84a">${cur ? `${cur} · ${curData?.name}` : 'No level set'}</strong></div>
+      </div>
+
+      <div class="levelup-body">
+        <!-- Level path visualiser -->
+        <div class="level-path">
+          ${LEVELS.map((l, i) => {
+            const idx = LEVEL_ORDER.indexOf(l.id);
+            const isCurrent = l.id === cur;
+            const isUnlocked = !cur || idx <= curIdx + 1; // can only jump one at a time upward, but can go down freely
+            const isTarget = l.id === target;
+            const nodeClass = isCurrent ? 'current' : (isUnlocked ? 'unlocked' : 'locked');
+            return `
+              <div class="level-node ${nodeClass}${isTarget?' level-node-targeted':''}" data-level="${l.id}" title="${l.name}">
+                <div class="level-node-circle" style="${isTarget ? 'border-color:var(--amber);background:#fff8ee;color:var(--amber);transform:scale(1.15);box-shadow:0 0 0 5px rgba(200,136,58,0.18)' : ''}">
+                  ${l.id}
+                </div>
+                <div class="level-node-label">${l.name.split('-')[0]}</div>
+              </div>
+              ${i < LEVELS.length - 1 ? `<div class="level-connector${idx < curIdx ? ' done' : ''}"></div>` : ''}`;
+          }).join('')}
+        </div>
+
+        <!-- Info box: show target if selected, else current -->
+        ${target ? `
+          <div class="levelup-info-box target">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--navy)">${target} · ${targetData?.name}</div>
+              ${LEVEL_ORDER.indexOf(target) > curIdx ? '<span style="background:#dcfce7;color:#166534;font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:20px">⬆️ Level Up</span>' : LEVEL_ORDER.indexOf(target) < curIdx ? '<span style="background:#fee2e2;color:#991b1b;font-size:0.72rem;font-weight:700;padding:3px 9px;border-radius:20px">⬇️ Step Down</span>' : ''}
+            </div>
+            <div class="levelup-info-desc">${targetData?.desc}</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:8px">Your next lesson will be tailored to this level.</div>
+          </div>
+          <button class="btn-primary" id="levelUpConfirmBtn" style="margin-bottom:12px">
+            ✅ Switch to Level ${target}
+          </button>` : `
+          <div class="levelup-info-box">
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--navy);margin-bottom:6px">Tap a level above to select it</div>
+            <div class="levelup-info-desc">You can move up to challenge yourself, or step back to reinforce your foundation. Pick any level and your next lesson will adjust automatically.</div>
+          </div>`}
+
+        <div style="display:flex;gap:10px">
+          <button class="btn-secondary" id="levelUpBackBtn" style="flex:1;justify-content:center">← Back</button>
+          <button class="btn-secondary" id="retakeTestBtn" style="flex:1;justify-content:center">🎯 Retake Placement Test</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  lesson: () => {
+    const { lesson, lessonTab, expandedVocab, streak, level } = state;
+    if (!lesson) return '';
+    const today = new Date().toLocaleDateString('en-AU', { weekday:'long', month:'long', day:'numeric' });
+    return `
+    <div class="card" style="max-width:660px;padding:0;overflow:hidden">
+      <!-- Illustrated lesson banner -->
+      <div style="background:linear-gradient(135deg,#1a2744 0%,#2d3f6e 70%,#3d5494 100%);padding:0;position:relative;height:130px;overflow:hidden;display:flex;align-items:flex-end">
+        <div class="dot-deco" style="width:120px;height:120px;background:#c8883a;top:-40px;right:-30px;position:absolute"></div>
+        <div class="dot-deco" style="width:40px;height:40px;background:#fff;bottom:20px;right:160px;position:absolute"></div>
+        <!-- small seated reading character -->
+        <svg viewBox="0 0 260 160" width="260" height="160" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;position:absolute;right:0;bottom:0">
+          <!-- character sitting with notes -->
+          <ellipse cx="195" cy="148" rx="42" ry="10" fill="#c8883a" opacity="0.2"/>
+          <!-- legs crossed/sitting -->
+          <rect x="172" y="115" width="20" height="42" rx="10" fill="#2a1a0e"/>
+          <rect x="205" y="115" width="20" height="42" rx="10" fill="#2a1a0e"/>
+          <ellipse cx="182" cy="157" rx="14" ry="7" fill="#1a0e06"/>
+          <ellipse cx="215" cy="157" rx="14" ry="7" fill="#1a0e06"/>
+          <!-- dress body -->
+          <rect x="168" y="70" width="64" height="55" rx="16" fill="#c46a5a"/>
+          <!-- arms with notepad -->
+          <rect x="145" y="80" width="30" height="12" rx="6" fill="#d4956a" transform="rotate(15 145 80)"/>
+          <rect x="225" y="80" width="30" height="12" rx="6" fill="#d4956a" transform="rotate(-15 225 80)"/>
+          <!-- notepad -->
+          <rect x="148" y="86" width="38" height="28" rx="4" fill="white" opacity="0.9"/>
+          <line x1="154" y1="95" x2="180" y2="95" stroke="#ddd" stroke-width="1"/>
+          <line x1="154" y1="101" x2="180" y2="101" stroke="#ddd" stroke-width="1"/>
+          <line x1="154" y1="107" x2="174" y2="107" stroke="#c8883a" stroke-width="1"/>
+          <!-- neck -->
+          <rect x="193" y="56" width="14" height="18" rx="7" fill="#d4956a"/>
+          <!-- head -->
+          <ellipse cx="200" cy="44" rx="26" ry="28" fill="#d4956a"/>
+          <!-- hair bun with loose strands -->
+          <path d="M174 36 Q172 14 182 5 Q192 -2 200 0 Q208 -2 218 5 Q228 14 226 36 Q218 20 200 18 Q182 20 174 36Z" fill="#1a0e06"/>
+          <ellipse cx="200" cy="4" rx="14" ry="11" fill="#1a0e06"/>
+          <path d="M226 36 Q234 60 230 80" fill="#1a0e06"/>
+          <path d="M174 36 Q166 60 170 80" fill="#1a0e06"/>
+          <!-- eyes looking at notepad -->
+          <ellipse cx="192" cy="44" rx="4.5" ry="5" fill="#1a0e06"/>
+          <ellipse cx="208" cy="44" rx="4.5" ry="5" fill="#1a0e06"/>
+          <ellipse cx="193.5" cy="43" rx="1.5" ry="1.5" fill="white" opacity="0.8"/>
+          <ellipse cx="209.5" cy="43" rx="1.5" ry="1.5" fill="white" opacity="0.8"/>
+          <path d="M186 37 Q192 33 198 36" stroke="#1a0e06" stroke-width="1.5" fill="none"/>
+          <path d="M202 36 Q208 33 214 37" stroke="#1a0e06" stroke-width="1.5" fill="none"/>
+          <!-- smile -->
+          <path d="M191 53 Q200 60 209 53" stroke="#c46a5a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- earring -->
+          <circle cx="173" cy="48" r="3" fill="#e8a84a"/>
+        </svg>
+        <!-- lesson info overlay -->
+        <div style="position:absolute;left:0;top:0;bottom:0;width:calc(100% - 240px);display:flex;flex-direction:column;justify-content:center;padding:24px 28px">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#e8a84a;margin-bottom:6px">📅 ${today} · Level ${level}</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:#fff;line-height:1.3">${lesson.topic}</div>
+          ${streak > 1 ? `<div style="margin-top:8px;font-size:0.8rem;color:rgba(255,255,255,0.7)">🔥 ${streak}-day streak</div>` : ''}
+        </div>
+      </div>
+      <!-- content -->
+      <div style="padding:16px 16px 8px">
+        <div class="nav-tabs">
+          <button class="nav-tab ${lessonTab==='vocab'?'active':''}" data-tab="vocab">📚 Vocabulary</button>
+          <button class="nav-tab ${lessonTab==='phrases'?'active':''}" data-tab="phrases">💬 Phrases</button>
+        </div>
+
+        ${lessonTab === 'vocab' ? `
+          <div class="vocab-refresh-row">
+            <p style="font-size:0.82rem;color:var(--muted);margin:0">Tap a card to expand</p>
+            <button class="btn-refresh" id="refreshVocabBtn" ${!lesson.vocab ? 'disabled' : ''}>
+              ${!lesson.vocab ? '<span class="refresh-spin"></span> Loading…' : '↻ Refresh Words'}
+            </button>
+          </div>
+          ${!lesson.vocab ? `
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+              ${[1,2,3,4,5].map(()=>`<div style="height:68px;background:var(--paper);border-radius:14px;border:1px solid var(--border);animation:pulse 1.2s ease infinite"></div>`).join('')}
+            </div>` : `
+          <div class="vocab-grid">
+            ${lesson.vocab.map((v, i) => `
+              <div class="vocab-card ${expandedVocab===i?'expanded':''}" data-idx="${i}">
+                <div class="vocab-top">
+                  <div style="flex:1;min-width:0"><div class="vocab-word">${v.word}</div><div class="vocab-meaning">${v.meaning}</div></div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+                    <button class="btn-speak" data-text="${v.word.replace(/"/g,'&quot;')}" title="Hear pronunciation">🔊</button>
+                    <span class="vocab-pos">${v.pos}</span>
+                  </div>
+                </div>
+                <div class="vocab-details">
+                  <div class="example-label">Example</div>
+                  <div style="display:flex;align-items:flex-start;gap:8px">
+                    <div class="example-text" style="flex:1">"${v.example}"</div>
+                    <button class="btn-speak" data-text="${v.example.replace(/"/g,'&quot;')}" title="Hear example" style="margin-top:2px">🔊</button>
+                  </div>
+                  ${v.tip ? `<div class="tip-text">💡 ${v.tip}</div>` : ''}
+                </div>
+              </div>`).join('')}
+          </div>`}` : `
+          <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px">Tap a card to expand</p>
+          <div class="vocab-grid">
+            ${lesson.phrases.map((p, i) => `
+              <div class="vocab-card ${expandedVocab===i?'expanded':''}" data-idx="${i}">
+                <div class="vocab-top">
+                  <div style="flex:1;min-width:0"><div class="vocab-word" style="font-size:1rem">${p.phrase}</div><div class="vocab-meaning">${p.use}</div></div>
+                  <button class="btn-speak" data-text="${p.phrase.replace(/"/g,'&quot;')}" title="Hear pronunciation" style="flex-shrink:0">🔊</button>
+                </div>
+                <div class="vocab-details">
+                  <div class="example-label">In a conversation</div>
+                  <div style="display:flex;align-items:flex-start;gap:8px">
+                    <div class="example-text" style="flex:1">${p.example}</div>
+                    <button class="btn-speak" data-text="${p.example.replace(/"/g,'&quot;')}" title="Hear example" style="margin-top:2px">🔊</button>
+                  </div>
+                </div>
+              </div>`).join('')}
+          </div>`}
+
+        <div class="bottom-actions">
+          <button class="btn-primary" id="startSessionQuizBtn" style="flex:1">✏️ Test Yourself</button>
+          <button class="btn-secondary" id="newLessonBtn" style="white-space:nowrap">🎨 Theme</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  sessionQuiz: () => {
+    const q = state.sessionQuestions[state.sessionCurrentQ];
+    if (!q) return '<div class="card"><div class="loading-state"><div class="spinner"></div></div></div>';
+    const pct = (state.sessionCurrentQ / state.sessionQuestions.length) * 100;
+    const letters = ['A','B','C','D'];
+    const typeLabels = { meaning: '📖 Meaning', fill: '✏️ Fill in the Blank', usage: '💬 Usage' };
+    return `
+    <div class="card">
+      <div class="quiz-progress">
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        <span class="progress-label">${state.sessionCurrentQ + 1} / ${state.sessionQuestions.length}</span>
+      </div>
+      <div class="quiz-type-tag">${typeLabels[q.type] || '✏️ Quiz'}</div>
+      <h2>${q.question}</h2>
+      <div class="options">
+        ${q.options.map((opt, i) => {
+          let cls = '';
+          if (state.sessionRevealed) {
+            if (i === q.answer) cls = 'correct';
+            else if (i === state.sessionSelected && i !== q.answer) cls = 'incorrect';
+          } else if (i === state.sessionSelected) cls = 'selected';
+          return `<button class="option-btn ${cls} session-option-btn" data-idx="${i}">
+            <span class="option-letter">${letters[i]}</span>
+            ${opt}
+          </button>`;
+        }).join('')}
+      </div>
+      ${state.sessionRevealed ? `
+        <div class="feedback-box ${state.sessionSelected === q.answer ? 'correct' : 'incorrect'}">
+          ${state.sessionSelected === q.answer ? '✅' : '❌'}
+          <span>${q.explanation}</span>
+        </div>
+        <button class="btn-primary" id="sessionNextBtn">
+          ${state.sessionCurrentQ + 1 >= state.sessionQuestions.length ? 'See Results →' : 'Next Question →'}
+        </button>` : ''}
+    </div>`;
+  },
+
+  sessionResult: () => {
+    const { sessionScore, sessionQuestions, sessionAnswers } = state;
+    const total = sessionQuestions.length;
+    const pct = Math.round((sessionScore / total) * 100);
+    let title, subtitle, charColor, starCount;
+    if (pct === 100)    { title = 'Perfect Score!';    subtitle = 'You nailed every word. Exceptional!'; charColor='#6b8f71'; starCount=5; }
+    else if (pct >= 80) { title = 'Great Job!';        subtitle = 'You remembered most of the lesson!';  charColor='#c8883a'; starCount=4; }
+    else if (pct >= 60) { title = 'Good Effort!';      subtitle = 'Review the ones you missed below.';   charColor='#2d3f6e'; starCount=3; }
+    else                { title = 'Keep Practising!';  subtitle = 'Revisit the lesson and try again!';   charColor='#c46a5a'; starCount=2; }
+    const stars = Array.from({length:5},(_,i)=>`<span style="font-size:1.4rem;opacity:${i<starCount?1:0.2}">⭐</span>`).join('');
+    return `
+    <div class="card" style="max-width:660px;padding:0;overflow:hidden">
+      <div style="background:linear-gradient(135deg,${charColor} 0%,#1a2744 100%);padding:28px 32px;display:flex;align-items:center;gap:20px;position:relative;overflow:hidden">
+        <div class="dot-deco" style="width:90px;height:90px;background:rgba(255,255,255,0.1);top:-20px;right:60px;position:absolute"></div>
+        <!-- small celebrating character -->
+        <svg viewBox="0 0 90 120" width="90" height="120" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+          <ellipse cx="45" cy="112" rx="28" ry="8" fill="rgba(0,0,0,0.15)"/>
+          <rect x="31" y="80" width="12" height="35" rx="6" fill="#2a1a0e"/>
+          <rect x="47" y="80" width="12" height="35" rx="6" fill="#2a1a0e"/>
+          <ellipse cx="37" cy="115" rx="10" ry="5" fill="#1a0e06"/>
+          <ellipse cx="53" cy="115" rx="10" ry="5" fill="#1a0e06"/>
+          <rect x="28" y="38" width="34" height="48" rx="12" fill="${charColor === '#c46a5a' ? '#6b8f71' : '#c46a5a'}"/>
+          <!-- arms up -->
+          <rect x="10" y="38" width="22" height="10" rx="5" fill="#d4956a" transform="rotate(-55 10 38)"/>
+          <rect x="58" y="38" width="22" height="10" rx="5" fill="#d4956a" transform="rotate(55 58 38)"/>
+          <circle cx="6" cy="22" r="7" fill="#d4956a"/>
+          <circle cx="84" cy="22" r="7" fill="#d4956a"/>
+          <rect x="34" y="24" width="12" height="17" rx="6" fill="#d4956a"/>
+          <ellipse cx="40" cy="20" rx="18" ry="20" fill="#d4956a"/>
+          <path d="M22 13 Q25 1 40 0 Q55 1 58 13 Q50 5 40 4 Q30 5 22 13Z" fill="#1a0e06"/>
+          <ellipse cx="40" cy="2" rx="10" ry="8" fill="#1a0e06"/>
+          <ellipse cx="33" cy="20" rx="3.5" ry="4" fill="#1a0e06"/>
+          <ellipse cx="47" cy="20" rx="3.5" ry="4" fill="#1a0e06"/>
+          <ellipse cx="34" cy="19" rx="1.2" ry="1.2" fill="white" opacity="0.8"/>
+          <ellipse cx="48" cy="19" rx="1.2" ry="1.2" fill="white" opacity="0.8"/>
+          <path d="M34 27 Q40 33 46 27" stroke="#c46a5a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="22" cy="40" r="3" fill="#e8a84a"/>
+        </svg>
+        <div>
+          <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:4px">Session Complete</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#fff">${title}</div>
+          <div style="font-size:0.85rem;color:rgba(255,255,255,0.75);margin-top:4px">${subtitle}</div>
+          <div style="margin-top:10px">${stars}</div>
+        </div>
+      </div>
+      <div style="padding:24px 32px">
+        <div class="score-row" style="margin-bottom:20px">
+          <div class="score-item"><span class="score-num">${sessionScore}/${total}</span><span class="score-label">Correct</span></div>
+          <div class="score-item"><span class="score-num">${pct}%</span><span class="score-label">Score</span></div>
+          <div class="score-item"><span class="score-num">${total - sessionScore}</span><span class="score-label">To Review</span></div>
+        </div>
+        <div class="overline" style="margin-bottom:10px">Answer Review</div>
+        <div class="review-list">
+          ${sessionAnswers.map(a => `
+            <div class="review-item ${a.correct ? 'ok' : 'bad'}">
+              <span class="review-icon">${a.correct ? '✅' : '❌'}</span>
+              <div>
+                <div class="review-answer">${a.correct
+                  ? `<em>${a.correctAnswer}</em> — correct!`
+                  : `Correct answer: <em>${a.correctAnswer}</em>`}
+                </div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-top:3px">${a.explanation}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div class="bottom-actions">
+          <button class="btn-primary" id="newLessonFromResultBtn" style="flex:1">🔄 New Lesson</button>
+          <button class="btn-secondary" id="reviewLessonBtn">📖 Review</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  history: () => {
+    const themeEmojis = { slang:'🔥', travel:'✈️', food:'🍽️', work:'💼', shopping:'🛍️', health:'🏥', social:'🎉', technology:'💻', home:'🏠', emotions:'💬', nature:'🌿', education:'📚', entertainment:'🎬', general:'📖', surprise:'🎲' };
+    const allLevels = [...new Set(state.history.map(h => h.level))].sort();
+    const allThemes = [...new Set(state.history.map(h => h.theme).filter(Boolean))];
+    const f = state.historyFilter;
+
+    const filtered = state.history.filter(h => {
+      if (f === 'all') return true;
+      return h.level === f || h.theme === f;
+    });
+
+    const totalWords = state.history.reduce((s, h) => s + (h.vocab?.length || 0), 0);
+    const quizzed = state.history.filter(h => h.quizScore).length;
+
+    const scoreTag = (entry) => {
+      if (!entry.quizScore) return `<span class="history-entry-score score-none">No quiz</span>`;
+      const pct = Math.round(entry.quizScore.correct / entry.quizScore.total * 100);
+      const cls = pct >= 80 ? 'score-good' : pct >= 60 ? 'score-ok' : 'score-low';
+      return `<span class="history-entry-score ${cls}">${entry.quizScore.correct}/${entry.quizScore.total} · ${pct}%</span>`;
+    };
+
+    const fmtDate = iso => {
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
+    };
+
+    return `
+    <div class="history-card">
+      <div class="history-header">
+        <div>
+          <div class="history-header-title">Learning History</div>
+          <div class="history-header-sub">${state.history.length} lessons · ${totalWords} words learned · ${quizzed} quizzes taken</div>
+        </div>
+        <button id="historyBackBtn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer">← Back</button>
+      </div>
+      <div class="history-body">
+        <!-- Stats row -->
+        <div class="score-row" style="margin-bottom:20px">
+          <div class="score-item"><span class="score-num">${state.history.length}</span><span class="score-label">Total Lessons</span></div>
+          <div class="score-item"><span class="score-num">${totalWords}</span><span class="score-label">Words Learned</span></div>
+          <div class="score-item"><span class="score-num">${state.streak}🔥</span><span class="score-label">Day Streak</span></div>
+        </div>
+
+        <!-- Filters -->
+        <div class="history-filters">
+          <button class="history-filter-btn ${f==='all'?'active':''}" data-filter="all">All</button>
+          ${allLevels.map(l => `<button class="history-filter-btn ${f===l?'active':''}" data-filter="${l}">${l}</button>`).join('')}
+          ${allThemes.map(t => `<button class="history-filter-btn ${f===t?'active':''}" data-filter="${t}">${themeEmojis[t]||'📖'} ${t.charAt(0).toUpperCase()+t.slice(1)}</button>`).join('')}
+        </div>
+
+        <!-- Lesson list -->
+        ${filtered.length === 0 ? `
+          <div class="history-empty">
+            <span class="history-empty-icon">📭</span>
+            ${state.history.length === 0
+              ? `No lessons yet! Complete your first lesson and it'll appear here.`
+              : `No lessons match this filter.`}
+          </div>` : `
+          <div class="history-list">
+            ${filtered.map(entry => `
+              <button class="history-entry-btn" data-id="${entry.id}">
+                <div class="history-entry-icon">${themeEmojis[entry.theme]||'📖'}</div>
+                <div class="history-entry-info">
+                  <div class="history-entry-topic">${entry.topic}</div>
+                  <div class="history-entry-meta">
+                    <span>📅 ${fmtDate(entry.date)}</span>
+                    <span>🏷 ${entry.level}</span>
+                    <span>📚 ${entry.vocab?.length||0} words</span>
+                  </div>
+                </div>
+                ${scoreTag(entry)}
+              </button>`).join('')}
+          </div>`}
+
+        ${state.history.length > 0 ? `
+          <div style="text-align:center;margin-top:20px">
+            <button id="clearHistoryBtn" style="background:transparent;border:none;color:var(--muted);font-size:0.8rem;cursor:pointer;text-decoration:underline">Clear all history</button>
+          </div>` : ''}
+      </div>
+    </div>`;
+  },
+
+  historyDetail: () => {
+    const entry = state.historyEntry;
+    if (!entry) return '';
+    const themeEmojis = { slang:'🔥', travel:'✈️', food:'🍽️', work:'💼', shopping:'🛍️', health:'🏥', social:'🎉', technology:'💻', home:'🏠', emotions:'💬', nature:'🌿', education:'📚', entertainment:'🎬', general:'📖', surprise:'🎲' };
+    const fmtDate = iso => new Date(iso).toLocaleDateString('en-AU', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    const pct = entry.quizScore ? Math.round(entry.quizScore.correct / entry.quizScore.total * 100) : null;
+    return `
+    <div class="history-card">
+      <div class="detail-banner">
+        <div style="position:relative;z-index:1">
+          <button id="historyDetailBackBtn" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;padding:6px 14px;border-radius:9px;cursor:pointer;margin-bottom:16px">← All History</button>
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.55);margin-bottom:6px">${themeEmojis[entry.theme]||'📖'} ${(entry.theme||'general').charAt(0).toUpperCase()+(entry.theme||'').slice(1)} · Level ${entry.level} · ${fmtDate(entry.date)}</div>
+          <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:#fff;line-height:1.3">${entry.topic}</div>
+          ${entry.quizScore ? `
+            <div style="margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);padding:7px 14px;border-radius:10px">
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.7)">Quiz score:</span>
+              <span style="font-weight:700;color:${pct>=80?'#a8e6b0':pct>=60?'#ffe08a':'#f4a49a'}">${entry.quizScore.correct}/${entry.quizScore.total} · ${pct}%</span>
+            </div>` : `<div style="margin-top:8px;font-size:0.8rem;color:rgba(255,255,255,0.45)">Quiz not taken</div>`}
+          <!-- word pills -->
+          <div class="detail-words-strip">
+            ${(entry.vocab||[]).map(v => `<span class="detail-word-pill">${v.word}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="detail-body">
+        <!-- Vocabulary -->
+        <div class="detail-section-title">📚 Vocabulary (${entry.vocab?.length||0} words)</div>
+        <div style="margin-bottom:24px">
+          ${(entry.vocab||[]).map(v => `
+            <div class="detail-vocab-row">
+              <div style="min-width:0;flex:1">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="detail-word">${v.word}</span>
+                  <span class="vocab-pos">${v.pos}</span>
+                  <button class="btn-speak" data-text="${v.word.replace(/"/g,'&quot;')}" title="Hear pronunciation">🔊</button>
+                </div>
+                <div class="detail-meaning">${v.meaning}</div>
+                <div style="display:flex;align-items:flex-start;gap:8px;margin-top:2px">
+                  <div class="detail-example" style="flex:1">"${v.example}"</div>
+                  <button class="btn-speak" data-text="${v.example.replace(/"/g,'&quot;')}" title="Hear example" style="margin-top:2px;flex-shrink:0">🔊</button>
+                </div>
+                ${v.tip ? `<div style="font-size:0.78rem;color:var(--muted);margin-top:4px">💡 ${v.tip}</div>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>
+
+        <!-- Phrases -->
+        <div class="detail-section-title">💬 Phrases (${entry.phrases?.length||0} phrases)</div>
+        ${(entry.phrases||[]).map(p => `
+          <div class="detail-phrase-row">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <div class="detail-phrase" style="margin:0">${p.phrase}</div>
+              <button class="btn-speak" data-text="${p.phrase.replace(/"/g,'&quot;')}" title="Hear pronunciation">🔊</button>
+            </div>
+            <div class="detail-phrase-use">${p.use}</div>
+            ${p.example ? `
+              <div style="display:flex;align-items:flex-start;gap:8px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--border)">
+                <div style="font-size:0.82rem;color:var(--text);font-style:italic;flex:1">${p.example}</div>
+                <button class="btn-speak" data-text="${p.example.replace(/"/g,'&quot;')}" title="Hear example" style="flex-shrink:0">🔊</button>
+              </div>` : ''}
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+};
+
+// ── Boot ───────────────────────────────────────────────────────────────
+// If a level is stored in the active profile, show welcome directly
+if (state.level && state.screen === 'welcome') {
+  document.addEventListener('DOMContentLoaded', () => {
+    const badge = document.getElementById('headerBadge');
+    if (badge) badge.textContent = `Level ${state.level}`;
+  });
+}
+render();
+</script>
+</body>
+</html>
